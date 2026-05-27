@@ -1,0 +1,636 @@
+/* Variables globales du design */
+:root {
+  --bg: #f3efe7;
+  --bg-soft: #fffaf2;
+  --surface: rgba(255, 250, 242, 0.78);
+  --surface-strong: #fffdf8;
+  --text: #1f1c17;
+  --muted: #62584d;
+  --line: rgba(56, 43, 28, 0.12);
+  --accent: #b85c38;
+  --accent-deep: #7d3f1f;
+  --accent-soft: #f0c9a8;
+  --shadow: 0 24px 60px rgba(73, 51, 24, 0.14);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --max-width: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Reglages de base du document */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  /* Combine plusieurs couches de fond pour eviter un simple aplat de couleur. */
+  background:
+    radial-gradient(circle at top left, rgba(240, 201, 168, 0.7), transparent 30%),
+    radial-gradient(circle at 85% 15%, rgba(184, 92, 56, 0.16), transparent 25%),
+    linear-gradient(180deg, #f7f1e6 0%, #f1ebe2 100%);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  padding: 20px;
+}
+
+/* Largeur maximale partagee par les gros blocs */
+.site-header,
+main,
+.site-footer {
+  width: min(var(--max-width), 100%);
+  margin: 0 auto;
+}
+
+/* Barre de navigation fixe en haut */
+.site-header {
+  position: sticky;
+  top: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 22px;
+  margin-bottom: 24px;
+  /* Floute legerement ce qu'il y a derriere pour l'effet "verre". */
+  backdrop-filter: blur(18px);
+  background: rgba(255, 248, 238, 0.78);
+  border: 1px solid rgba(125, 63, 31, 0.1);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(78, 57, 31, 0.08);
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.94rem;
+}
+
+/* Navigation desktop */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.nav-toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 5px auto;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Empilement vertical des sections */
+main {
+  display: grid;
+  gap: 24px;
+}
+
+/* Panneaux principaux reutilises dans la page */
+.hero,
+.panel {
+  position: relative;
+  /* Cache les decorations qui depassent des coins arrondis. */
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+/* Section d'ouverture avec le message principal */
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 26px;
+  padding: 48px;
+  /* Donne une grande presence visuelle a la premiere section. */
+  min-height: 72vh;
+}
+
+.hero::after,
+.panel::after {
+  content: "";
+  position: absolute;
+  /* "inset" place ici le rond decoratif en bas a droite. */
+  inset: auto -90px -110px auto;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 92, 56, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+/* Garde le contenu au-dessus des effets de fond */
+.hero-copy,
+.hero-card,
+.glass-card,
+.experience-card,
+.improvement-card,
+.skill-column,
+.contact-form,
+.contact-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow,
+.card-kicker {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 10ch;
+  /* clamp = taille fluide: mini, taille ideale, maxi */
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.98;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--accent);
+}
+
+.hero-text {
+  max-width: 58ch;
+  margin: 24px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* Style commun des boutons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: #fffaf4;
+  box-shadow: 0 14px 30px rgba(125, 63, 31, 0.24);
+}
+
+.button-secondary {
+  color: var(--accent-deep);
+  border-color: rgba(125, 63, 31, 0.16);
+  background: rgba(255, 253, 248, 0.72);
+}
+
+/* Style commun des cartes internes */
+.hero-card,
+.glass-card,
+.experience-card,
+.improvement-card,
+.skill-column,
+.contact-form,
+.contact-copy {
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 248, 0.76);
+  border: 1px solid rgba(125, 63, 31, 0.1);
+}
+
+.hero-card {
+  align-self: end;
+}
+
+.hero-card h2,
+.glass-card h3,
+.experience-card h3,
+.improvement-card h3,
+.skill-column h3 {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+}
+
+.hero-card p,
+.glass-card p,
+.experience-card p,
+.improvement-card p,
+.contact-copy p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hero-facts,
+.contact-list,
+.bullet-list,
+.chip-list {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li,
+.contact-list li,
+.bullet-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(125, 63, 31, 0.08);
+}
+
+.hero-facts li:last-child,
+.contact-list li:last-child,
+.bullet-list li:last-child {
+  border-bottom: 0;
+}
+
+.panel {
+  padding: 34px;
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+}
+
+/* Grilles de mise en page des differents blocs */
+.about-grid,
+.cards-grid,
+.skills-layout,
+.contact-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.about-grid {
+  /* 3 colonnes qui peuvent se reduire sans casser la grille. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.metrics strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--accent-deep);
+}
+
+.metrics span {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Timeline du parcours */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 112px;
+  /* Ligne verticale decorative de la timeline. */
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-soft), rgba(184, 92, 56, 0.08));
+}
+
+.timeline-item {
+  display: grid;
+  /* Petite colonne pour la date, grande colonne pour le texte. */
+  grid-template-columns: 96px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.timeline-year {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #fff7ed;
+  border: 1px solid rgba(184, 92, 56, 0.14);
+  color: var(--accent-deep);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timeline-item h3 {
+  margin: 0 0 8px;
+}
+
+.timeline-item p,
+.meta {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Cartes d'experience */
+.cards-grid {
+  /* Cree 3 cartes par ligne sur grand ecran. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+/* Variante pour la section projets */
+.projects-grid {
+  margin-bottom: 20px;
+}
+
+.experience-card {
+  min-height: 240px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meta {
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+/* Petits labels en bas des cartes projet */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  /* "auto" pousse les tags vers le bas quand la carte est plus haute. */
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tags li {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(184, 92, 56, 0.1);
+  color: var(--accent-deep);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.skills-layout {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Badges de competences */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip-list li {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+/* Mise en page de la section contact */
+.contact-layout {
+  /* La colonne de droite est un peu plus large pour laisser respirer le formulaire. */
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-list span {
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.contact-form {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-form label {
+  font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(125, 63, 31, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--text);
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.site-footer {
+  padding: 16px 0 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Animation d'apparition au scroll */
+.reveal {
+  opacity: 0;
+  /* La section commence un peu plus bas puis remonte a l'apparition. */
+  transform: translateY(36px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ajustements tablette */
+@media (max-width: 960px) {
+  .hero,
+  .about-grid,
+  .cards-grid,
+  .skills-layout,
+  .contact-layout {
+    /* A partir de cette taille, tout passe sur une seule colonne. */
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 34px 24px;
+  }
+
+  .panel {
+    padding: 28px 20px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline::before {
+    /* On retire la ligne verticale sur petit ecran pour alleger la lecture. */
+    display: none;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Ajustements mobile avec menu burger */
+@media (max-width: 760px) {
+  .page-shell {
+    padding: 14px;
+  }
+
+  .site-header {
+    top: 14px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-radius: 28px;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+    padding-top: 8px;
+    /* Le menu mobile s'empile verticalement. */
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-header.nav-open .site-nav {
+    display: flex;
+  }
+
+  .site-header.nav-open .nav-toggle span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .site-header.nav-open .nav-toggle span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .hero h1 {
+    max-width: none;
+    font-size: clamp(2.5rem, 16vw, 4rem);
+  }
+}
+
+/* Accessibilite: coupe les animations si besoin */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

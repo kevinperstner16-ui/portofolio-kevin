@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Portfolio de Kevin Perstner, etudiant en informatique a Epitech Nancy a la recherche d'une alternance au Luxembourg."
+    >
+    <title>Kevin Perstner | Portfolio</title>
+    <link rel="stylesheet" href="script.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Header principal avec le nom et la navigation -->
+      <header class="site-header">
+        <a class="brand" href="#top">Kevin Perstner</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Ouvrir le menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="site-nav" id="site-nav">
+          <a href="#about">Profil</a>
+          <a href="#journey">Parcours</a>
+          <a href="#projects">Projets</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Competences</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <!-- Toutes les sections visibles du portfolio -->
+      <main id="top">
+        <!-- Hero: premiere impression du site -->
+        <section class="hero reveal">
+          <div class="hero-copy">
+            <p class="eyebrow">Etudiant Epitech Nancy</p>
+            <h1>
+              Je construis un profil tech
+              <span>polyvalent, concret et ambitieux.</span>
+            </h1>
+            <p class="hero-text">
+              Curieux, rigoureux et attire par l'innovation, je developpe mes
+              competences en web, Python et reseaux avec un objectif clair:
+              trouver une alternance en informatique au Luxembourg.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact">Me contacter</a>
+              <a class="button button-secondary" href="#journey">Voir mon parcours</a>
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <p class="card-kicker">En ce moment</p>
+            <h2>Bachelor informatique</h2>
+            <p>
+              Promotion 2025-2028 a Epitech Nancy, avec envie de monter vite en
+              autonomie sur des projets concrets.
+            </p>
+            <ul class="hero-facts">
+              <li>Nancy / Luxembourg</li>
+              <li>HTML, CSS, JavaScript, Python, Bash</li>
+              <li>Contenus numeriques, outils collaboratifs</li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- Bloc profil: resume rapide de qui tu es -->
+        <section class="panel reveal" id="about">
+          <div class="section-heading">
+            <p class="eyebrow">Profil</p>
+            <h2>Un portfolio a mon image</h2>
+          </div>
+
+          <div class="about-grid">
+            <article class="glass-card">
+              <h3>Ce qui me definit</h3>
+              <p>
+                J'aime apprendre vite, comprendre comment les systemes
+                fonctionnent et transformer cette curiosite en resultats
+                concrets, que ce soit en developpement, en automatisation ou en
+                projet d'equipe.
+              </p>
+            </article>
+
+            <article class="glass-card">
+              <h3>Ce que je recherche</h3>
+              <p>
+                Une alternance ou je peux progresser techniquement, gagner en
+                responsabilite et construire un vrai niveau professionnel dans
+                un environnement stimulant.
+              </p>
+            </article>
+
+            <article class="glass-card metrics-card">
+              <h3>Mes points forts</h3>
+              <div class="metrics">
+                <div>
+                  <strong>3+</strong>
+                  <span>experiences terrain</span>
+                </div>
+                <div>
+                  <strong>4</strong>
+                  <span>axes principaux</span>
+                </div>
+                <div>
+                  <strong>B1</strong>
+                  <span>anglais operationnel</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Bloc parcours: etudes, certifications et progression -->
+        <section class="panel reveal" id="journey">
+          <div class="section-heading">
+            <p class="eyebrow">Parcours</p>
+            <h2>Formation et progression</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-year">2018-2022</span>
+              <div>
+                <h3>Brevet des colleges</h3>
+                <p>College Georges Holderith, Farebersviller.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-year">2022-2025</span>
+              <div>
+                <h3>Baccalaureat STI2D, specialite SIN</h3>
+                <p>
+                  Lycee Charles Jully, Saint-Avold. Parcours tourne vers les
+                  systemes, l'information et le numerique.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-year">2019-2023</span>
+              <div>
+                <h3>Jeune Sapeur-Pompier</h3>
+                <p>
+                  Formation validee avec modules utilite temporaire et incendie,
+                  experience qui a renforce discipline et sang-froid.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-year"><h5>Certifications</h5></span>
+              <div>
+                <h3>Aeronautique et mer</h3>
+                <p>
+                  BIA, BIMER et brevet de pilote de drone, pour une approche
+                  technique orientee precision et responsabilite.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-year">2025-2028</span>
+              <div>
+                <h3>Bachelor Epitech</h3>
+                <p>
+                  Etudes en informatique a Nancy avec projection vers un MSC et
+                  une alternance au Luxembourg.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Bloc projets: ce que tu as deja realise et ce que ca t'a appris -->
+        <section class="panel reveal" id="projects">
+          <div class="section-heading">
+            <p class="eyebrow">Projets</p>
+            <h2>Ce que j'ai deja construit</h2>
+          </div>
+
+          <div class="cards-grid projects-grid">
+            <article class="experience-card project-card">
+              <p class="card-kicker">Web</p>
+              <h3>Premier portfolio</h3>
+              <p class="meta">HTML · CSS · JavaScript</p>
+              <p>
+                Creation de mon premier site personnel pour presenter mon
+                profil, structurer mes informations et travailler le design
+                responsive.
+              </p>
+              <ul class="project-tags">
+                <li>Interface</li>
+                <li>Responsive</li>
+                <li>Navigation</li>
+              </ul>
+            </article>
+
+            <article class="experience-card project-card">
+              <p class="card-kicker">Programmation</p>
+              <h3>Python, data et initiation a l'IA</h3>
+              <p class="meta">Python · Data · IA · Analyse</p>
+              <p>
+                Realisation de travaux autour de Python avec une approche
+                orientee logique, traitement de donnees et decouverte de sujets
+                lies a l'intelligence artificielle.
+              </p>
+              <ul class="project-tags">
+                <li>Python</li>
+                <li>Data</li>
+                <li>IA</li>
+              </ul>
+            </article>
+
+            <article class="experience-card project-card">
+              <p class="card-kicker">Developpement</p>
+              <h3>Scripting Lua en environnement multijoueur</h3>
+              <p class="meta">Lua · Logique metier · Personnalisation serveur</p>
+              <p>
+                Participation a la creation et a l'adaptation de scripts Lua
+                pour des environnements de jeu multijoueur, avec un travail sur
+                la logique, la personnalisation de fonctionnalites et
+                l'amelioration de l'experience utilisateur.
+              </p>
+              <ul class="project-tags">
+                <li>Lua</li>
+                <li>Scripting</li>
+                <li>Integration</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="improvement-card">
+            <h3>Ce que je veux montrer avec cette section</h3>
+            <p>
+              L'objectif n'est pas seulement de lister des projets, mais de
+              montrer ce que j'ai appris, comment j'ai progresse et quelles
+              competences j'ai commence a construire en pratique.
+            </p>
+          </div>
+        </section>
+
+        <!-- Bloc experiences: stages, jobs et apprentissages -->
+        <section class="panel split-panel reveal" id="experience">
+          <div class="section-heading">
+            <p class="eyebrow">Experience</p>
+            <h2>Des environnements differents, la meme envie d'apprendre</h2>
+          </div>
+
+          <div class="cards-grid">
+            <article class="experience-card">
+              <p class="card-kicker">Stage</p>
+              <h3>Eltech</h3>
+              <p class="meta">Fevrier 2022 · Sarreguemines</p>
+              <p>
+                Premiere immersion professionnelle, utile pour comprendre les
+                exigences du terrain et les rythmes d'une entreprise.
+              </p>
+            </article>
+
+            <article class="experience-card">
+              <p class="card-kicker">Job d'ete</p>
+              <h3>SNHBM</h3>
+              <p class="meta">Juillet-Aout 2024 · Juillet 2025 · Luxembourg</p>
+              <p>
+                Experience repetee qui montre ma fiabilite, ma capacite
+                d'adaptation et mon attachement au monde professionnel
+                luxembourgeois.
+              </p>
+            </article>
+
+            <article class="experience-card">
+              <p class="card-kicker">Job d'ete</p>
+              <h3>Archi Tech Lighting</h3>
+              <p class="meta">Aout 2024 · Juillet-Aout 2025 · Bertrange</p>
+              <p>
+                Travail en contexte concret, avec sens du detail et esprit
+                d'equipe, dans un cadre exigeant.
+              </p>
+            </article>
+          </div>
+
+          <div class="improvement-card">
+            <h3>Ce que j'ai appris en progressant</h3>
+            <p>
+              Au fil de mes experiences et de mes projets, j'ai developpe une
+              vraie polyvalence: travailler serieusement, apprendre vite,
+              communiquer simplement et rester constant meme quand le contexte
+              change.
+            </p>
+          </div>
+        </section>
+
+        <!-- Bloc competences: tech, communication et qualites -->
+        <section class="panel reveal" id="skills">
+          <div class="section-heading">
+            <p class="eyebrow">Competences</p>
+            <h2>Mon socle technique et humain</h2>
+          </div>
+
+          <div class="skills-layout">
+            <div class="skill-column">
+              <h3>Tech</h3>
+              <ul class="chip-list">
+                <li>HTML / CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>Bash</li>
+                <li>Reseaux</li>
+                <li>Microsoft 365</li>
+                <li>Lua</li>
+              </ul>
+            </div>
+
+            <div class="skill-column">
+              <h3>Communication</h3>
+              <ul class="chip-list">
+                <li>Francais courant</li>
+                <li>Anglais B1</li>
+                <li>Allemand scolaire</li>
+                <li>Latin scolaire</li>
+                <li>Creation de contenus</li>
+              </ul>
+            </div>
+
+            <div class="skill-column">
+              <h3>Qualites</h3>
+              <ul class="bullet-list">
+                <li>Curiosite technique</li>
+                <li>Rigueur dans l'execution</li>
+                <li>Volonte de progression constante</li>
+                <li>Capacite a travailler en equipe</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bloc contact: infos directes + formulaire -->
+        <section class="panel contact-panel reveal" id="contact">
+          <div class="section-heading">
+            <p class="eyebrow">Contact</p>
+            <h2>On peut construire la suite ensemble</h2>
+          </div>
+
+          <div class="contact-layout">
+            <div class="contact-copy">
+              <p>
+                Je suis joignable pour une alternance, une prise de contact ou
+                simplement pour echanger autour d'un projet tech.
+              </p>
+              <ul class="contact-list">
+                <li>
+                  <span>Email</span>
+                  <a href="mailto:kevin.perstner@epitech.eu">kevin.perstner@epitech.eu</a>
+                </li>
+                <li>
+                  <span>LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/kévin-perstner-67aa863b9?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noreferrer">
+                    linkedin.com/in/kevinperstner
+                  </a>
+                </li>
+                <li>
+                  <span>Zone</span>
+                  <strong>Nancy / Luxembourg</strong>
+                </li>
+              </ul>
+            </div>
+
+            <form
+              class="contact-form"
+              action="mailto:kevin.perstner@epitech.eu"
+              method="post"
+              enctype="text/plain"
+            >
+              <label for="name">Nom</label>
+              <input type="text" id="name" name="name" placeholder="Votre nom" required>
+
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Votre email" required>
+
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Votre message..."
+                required
+              ></textarea>
+
+              <button class="button button-primary" type="submit">Envoyer</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer simple avec l'annee mise a jour en JS -->
+      <footer class="site-footer">
+        <p>Portfolio de Kevin Perstner · <span id="current-year"></span></p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
