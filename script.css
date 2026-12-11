@@ -1022,3 +1022,117 @@ body.booting { overflow: hidden; }
   .site-nav { margin-left: 0; order: 3; }
   .to-top { right: 16px; bottom: 16px; }
 }
+
+/* ==========================================================
+   AJOUT : fenêtre de contact (formulaire)
+   ========================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.modal[hidden] { display: none; }
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 4, 7, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-in 0.25s ease;
+}
+.modal-window {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  animation: window-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.modal.closing .modal-backdrop { animation: fade-out 0.2s ease forwards; }
+.modal.closing .modal-window { animation: window-out 0.2s ease forwards; }
+.tb-close { border: 0; padding: 0; cursor: pointer; position: relative; }
+.tb-close::after {
+  content: "×";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 10px/1 var(--sans);
+  color: #3a0a08;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tb-close:hover::after { opacity: 1; }
+
+.contact-form { padding: 28px 30px 30px; display: grid; gap: 16px; }
+.modal-title { font-size: clamp(1.5rem, 3vw, 2rem); }
+.modal-sub { color: var(--muted); margin-top: -8px; font-size: 0.95rem; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cf-field { display: grid; gap: 7px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.cf-label { font: 500 0.75rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; padding: 0; }
+.cf-label::before { content: "> "; color: var(--muted); }
+.cf-field input,
+.cf-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font: 0.95rem var(--sans);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+.cf-field input:focus,
+.cf-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.cf-field .invalid { border-color: var(--warn); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span {
+  display: inline-block;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.chips input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cf-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.cf-log { margin: 0; min-height: 0; font-size: 0.8rem; line-height: 1.7; color: var(--muted); white-space: pre-wrap; }
+.cf-log:empty { display: none; }
+.cf-log .ok { color: var(--accent); }
+.cf-log .warn { color: var(--warn); }
+
+.cf-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.cf-actions .btn[disabled] { opacity: 0.6; cursor: progress; }
+.cf-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 0.85rem; }
+.cf-alt .mono { color: var(--muted); font-size: 0.78rem; }
+.cf-alt a { color: var(--accent-2); border-bottom: 1px solid transparent; transition: border-color 0.2s; cursor: pointer; }
+.cf-alt a:hover { border-color: var(--accent-2); }
+
+.contact-form.sent .cf-row,
+.contact-form.sent > .cf-field,
+.contact-form.sent .cf-actions { display: none; }
+
+body.modal-open { overflow: hidden; }
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes window-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+@keyframes window-out { to { opacity: 0; transform: translateY(12px) scale(0.97); } }
+
+@media (max-width: 640px) {
+  .cf-row { grid-template-columns: 1fr; }
+  .contact-form { padding: 22px 18px 24px; }
+  .cf-actions .btn { width: 100%; }
+}

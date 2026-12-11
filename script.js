@@ -159,11 +159,25 @@ const EN = {
   "ct.permis": "<span>licence</span> B + own car",
   "ft.made": "Handmade · HTML / CSS / JS",
   "aria.skip": "Skip to content",
+  "ct.write": 'Send a message <span aria-hidden="true">→</span>',
+  "cf.title": "Write to me directly",
+  "cf.sub": "Your message lands straight in my inbox. I reply quickly.",
+  "cf.name": "Name",
+  "cf.email": "Email",
+  "cf.company": "Company (optional)",
+  "cf.topic": "Subject",
+  "cf.t1": "Internship",
+  "cf.t2": "Work-study",
+  "cf.t3": "Other",
+  "cf.msg": "Message",
+  "cf.send": 'Send <span aria-hidden="true">↵</span>',
+  "cf.or": "or open in:",
 };
 
 const EN_ARIA = {
   "aria.top": "Back to top",
   "aria.menu": "Open menu",
+  "aria.close": "Close",
 };
 
 // Textes utilisés par le JavaScript (rôles, terminal, toast...)
@@ -859,6 +873,7 @@ if (!reduceMotion) {
       L("", t("  formation   mes études", "  education   my studies")),
       L("", t("  dispo       mes disponibilités", "  dispo       my availability")),
       L("", t("  contact     me joindre", "  contact     get in touch")),
+      L("", t("  message     m'écrire via le formulaire", "  message     write to me via the form")),
       L("", t("  lang        passer en anglais", "  lang        switch to French")),
       L("", t("  ls / cat    fouiller un peu...", "  ls / cat    have a look around...")),
       L("", "  matrix      ;)"),
@@ -915,6 +930,7 @@ if (!reduceMotion) {
       L("", `  email     <a href="mailto:${EMAIL}">${EMAIL}</a>`),
       L("", `  linkedin  <a href="${LINKEDIN}" target="_blank" rel="noreferrer">kévin-perstner</a>`),
       L("", `  github    <a href="${GITHUB}" target="_blank" rel="noreferrer">kevinperstner16-ui</a>`),
+      L("s-info", t("Tape « message » pour m'écrire directement d'ici.", "Type \"message\" to write to me right from here.")),
     ],
     ls: () => [L("", '<span class="s-head">projets/</span>  <span class="s-head">cis/</span>  cv.txt  contact.txt  secret.txt')],
     date: () => [L("", esc(new Date().toLocaleString(t("fr-FR", "en-GB"))))],
@@ -1029,6 +1045,10 @@ if (!reduceMotion) {
       if (file === "secret.txt") return printLines([L("s-err", t("cat: secret.txt: Permission refusée", "cat: secret.txt: Permission denied")), L("s-info", t("(un indice : sudo ?)", "(hint: sudo?)"))]);
       return printLines([L("s-err", `cat: ${esc(args[0] || "")}: ${t("fichier introuvable", "no such file")}`)]);
     }
+    if (cmd === "message" || cmd === "mail") {
+      setTimeout(openContact, 300);
+      return printLines([L("s-ok", t("Ouverture du formulaire de contact...", "Opening the contact form..."))]);
+    }
     if (cmd === "cd") return printLines([L("s-info", t("Pas besoin de bouger : tout est ici. Essaie « ls ».", "No need to move: everything is here. Try \"ls\"."))]);
 
     const key = aliases[cmd] || cmd;
@@ -1050,7 +1070,7 @@ if (!reduceMotion) {
 
   form.addEventListener("submit", (e) => { e.preventDefault(); submit(input.value); });
 
-  const known = [...Object.keys(commands), ...Object.keys(aliases), "scan", "matrix", "clear", "cat", "echo", "sudo", "github", "linkedin", "lang"];
+  const known = [...Object.keys(commands), ...Object.keys(aliases), "message", "scan", "matrix", "clear", "cat", "echo", "sudo", "github", "linkedin", "lang"];
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp" && history.length) {
       e.preventDefault();
@@ -1087,3 +1107,152 @@ if (!reduceMotion) {
   welcome();
   document.addEventListener("langchange", () => { if (!history.length) welcome(); });
 })();
+
+// ==========================================================
+// FORMULAIRE DE CONTACT
+// Le site est statique (GitHub Pages) : l'envoi passe par
+// FormSubmit, qui transmet le message vers ma boîte Gmail.
+// ==========================================================
+const CONTACT_EMAIL = "kevin.perstner16@gmail.com";
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const contactModal = $("#contact-modal");
+const contactForm = $("#contact-form");
+const cfLog = $("#cf-log");
+const cfSubmit = $("#cf-submit");
+let lastFocus = null;
+
+function contactValues() {
+  const data = new FormData(contactForm);
+  return {
+    nom: (data.get("nom") || "").toString().trim(),
+    email: (data.get("email") || "").toString().trim(),
+    entreprise: (data.get("entreprise") || "").toString().trim(),
+    sujet: (data.get("sujet") || "Autre").toString(),
+    message: (data.get("message") || "").toString().trim(),
+    honey: (data.get("_honey") || "").toString(),
+  };
+}
+
+// Liens Gmail / Outlook pré-remplis avec ce qui est déjà tapé
+function updateAltLinks() {
+  const v = contactValues();
+  const subject = `Portfolio · ${v.sujet}${v.entreprise ? " · " + v.entreprise : ""}`;
+  const body = v.message || t("Bonjour Kévin,\n\n", "Hello Kévin,\n\n");
+  const q = (o) => Object.entries(o).map(([k, val]) => `${k}=${encodeURIComponent(val)}`).join("&");
+  $("#cf-gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&${q({ to: CONTACT_EMAIL, su: subject, body })}`;
+  $("#cf-outlook").href = `https://outlook.live.com/mail/0/deeplink/compose?${q({ to: CONTACT_EMAIL, subject, body })}`;
+}
+
+function logLine(text, cls = "") {
+  const row = document.createElement("div");
+  if (cls) row.className = cls;
+  row.textContent = text;
+  cfLog.appendChild(row);
+}
+
+function openContact() {
+  if (!contactModal) return;
+  lastFocus = document.activeElement;
+  if (contactForm.classList.contains("sent")) {
+    contactForm.reset();
+    contactForm.classList.remove("sent");
+    cfLog.replaceChildren();
+  }
+  $$(".invalid", contactForm).forEach((el) => el.classList.remove("invalid"));
+  contactModal.hidden = false;
+  document.body.classList.add("modal-open");
+  updateAltLinks();
+  setTimeout(() => $("input[name=nom]", contactForm).focus(), 60);
+}
+
+function closeContact() {
+  if (!contactModal || contactModal.hidden) return;
+  contactModal.classList.add("closing");
+  setTimeout(() => {
+    contactModal.hidden = true;
+    contactModal.classList.remove("closing");
+    document.body.classList.remove("modal-open");
+    lastFocus?.focus?.({ preventScroll: true });
+  }, reduceMotion ? 0 : 190);
+}
+
+$$("[data-open-contact]").forEach((b) => b.addEventListener("click", openContact));
+$$("[data-close-contact]").forEach((b) => b.addEventListener("click", closeContact));
+contactForm?.addEventListener("input", (e) => {
+  e.target.classList?.remove("invalid");
+  updateAltLinks();
+});
+
+// Échap pour fermer, Tab qui reste dans la fenêtre
+document.addEventListener("keydown", (e) => {
+  if (!contactModal || contactModal.hidden) return;
+  if (e.key === "Escape") { closeContact(); return; }
+  if (e.key !== "Tab") return;
+  const focusables = $$("button, a[href], input:not(.cf-honey), textarea", $(".modal-window", contactModal))
+    .filter((el) => !el.disabled && el.offsetParent !== null);
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+contactForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  cfLog.replaceChildren();
+  const v = contactValues();
+
+  // Vérifications avant envoi
+  const errors = [];
+  const field = (name) => $(`[name=${name}]`, contactForm);
+  if (v.nom.length < 2) { errors.push(t("Indiquez votre nom.", "Please enter your name.")); field("nom").classList.add("invalid"); }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) { errors.push(t("L'adresse email semble invalide.", "The email address looks invalid.")); field("email").classList.add("invalid"); }
+  if (v.message.length < 10) { errors.push(t("Le message est un peu court (10 caractères minimum).", "The message is a bit short (10 characters minimum).")); field("message").classList.add("invalid"); }
+  if (errors.length) {
+    errors.forEach((err) => logLine(`[!] ${err}`, "warn"));
+    $(".invalid", contactForm)?.focus();
+    return;
+  }
+
+  cfSubmit.disabled = true;
+  logLine(t("[..] Préparation du message...", "[..] Preparing message..."));
+  await wait(reduceMotion ? 0 : 350);
+  logLine(t("[..] Connexion sécurisée (HTTPS)...", "[..] Secure connection (HTTPS)..."));
+
+  // Robot détecté : on fait semblant que tout va bien, sans rien envoyer
+  if (v.honey) {
+    await wait(600);
+    logLine(t("[OK] Message envoyé.", "[OK] Message sent."), "ok");
+    contactForm.classList.add("sent");
+    return;
+  }
+
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        nom: v.nom,
+        email: v.email,
+        entreprise: v.entreprise || "-",
+        sujet: v.sujet,
+        message: v.message,
+        _replyto: v.email,
+        _subject: `Portfolio · ${v.sujet} · ${v.nom}`,
+        _template: "table",
+        _captcha: "false",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
+    logLine(t("[OK] Message envoyé. Merci, je vous réponds très vite !", "[OK] Message sent. Thank you, I will get back to you soon!"), "ok");
+    contactForm.classList.add("sent");
+    showToast(t("✓ Message envoyé", "✓ Message sent"));
+  } catch (err) {
+    logLine(t("[!] L'envoi n'a pas abouti. Utilisez Gmail ou Outlook ci-dessous, votre message y est déjà recopié.",
+              "[!] Sending failed. Use Gmail or Outlook below, your message is already filled in."), "warn");
+  } finally {
+    cfSubmit.disabled = false;
+  }
+});
+
+document.addEventListener("langchange", () => { if (contactModal && !contactModal.hidden) updateAltLinks(); });

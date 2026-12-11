@@ -484,7 +484,7 @@
             d'une équipe IT / cybersécurité au Luxembourg ou dans le Grand Est.
           </p>
           <div class="contact-actions">
-            <a class="btn btn-primary magnetic" href="mailto:kevin.perstner16@gmail.com">kevin.perstner16@gmail.com</a>
+            <button class="btn btn-primary magnetic" type="button" data-open-contact data-i18n="ct.write">Envoyer un message <span aria-hidden="true">→</span></button>
             <button data-i18n="ct.copy" class="btn btn-ghost magnetic" type="button" id="copy-email" data-email="kevin.perstner16@gmail.com">Copier l'email</button>
           </div>
           <ul class="contact-meta mono">
@@ -503,6 +503,66 @@
     </footer>
 
     <a class="to-top" id="to-top" href="#top" aria-label="Retour en haut" data-i18n-aria="aria.top">↑</a>
+    <!-- Fenêtre de contact -->
+    <div class="modal" id="contact-modal" hidden>
+      <div class="modal-backdrop" data-close-contact></div>
+      <div class="modal-window terminal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="terminal-bar">
+          <button class="tb-dot red tb-close" type="button" data-close-contact aria-label="Fermer" data-i18n-aria="aria.close"></button>
+          <span class="tb-dot yellow"></span><span class="tb-dot green"></span>
+          <span class="terminal-title">nouveau_message.sh</span>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <h2 class="modal-title" id="modal-title" data-i18n="cf.title">Écrivez-moi directement</h2>
+          <p class="modal-sub" data-i18n="cf.sub">Votre message arrive directement dans ma boîte mail. Je réponds rapidement.</p>
+
+          <div class="cf-row">
+            <label class="cf-field">
+              <span class="cf-label" data-i18n="cf.name">Nom</span>
+              <input name="nom" type="text" required autocomplete="name" maxlength="100">
+            </label>
+            <label class="cf-field">
+              <span class="cf-label" data-i18n="cf.email">Email</span>
+              <input name="email" type="email" required autocomplete="email" maxlength="150">
+            </label>
+          </div>
+          <div class="cf-row">
+            <label class="cf-field">
+              <span class="cf-label" data-i18n="cf.company">Entreprise (facultatif)</span>
+              <input name="entreprise" type="text" autocomplete="organization" maxlength="100">
+            </label>
+            <fieldset class="cf-field cf-chips">
+              <legend class="cf-label" data-i18n="cf.topic">Sujet</legend>
+              <div class="chips">
+                <label><input type="radio" name="sujet" value="Stage" checked><span data-i18n="cf.t1">Stage</span></label>
+                <label><input type="radio" name="sujet" value="Alternance"><span data-i18n="cf.t2">Alternance</span></label>
+                <label><input type="radio" name="sujet" value="Autre"><span data-i18n="cf.t3">Autre</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <label class="cf-field">
+            <span class="cf-label" data-i18n="cf.msg">Message</span>
+            <textarea name="message" rows="5" required maxlength="3000"></textarea>
+          </label>
+          <!-- Piège à robots : invisible pour les humains -->
+          <input type="text" name="_honey" class="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <pre class="cf-log mono" id="cf-log" aria-live="polite"></pre>
+
+          <div class="cf-actions">
+            <button class="btn btn-primary" type="submit" id="cf-submit" data-i18n="cf.send">Envoyer <span aria-hidden="true">↵</span></button>
+            <div class="cf-alt">
+              <span class="mono" data-i18n="cf.or">ou ouvrir dans :</span>
+              <a id="cf-gmail" target="_blank" rel="noreferrer">Gmail</a>
+              <a id="cf-outlook" target="_blank" rel="noreferrer">Outlook</a>
+              <a href="https://www.linkedin.com/in/k%C3%A9vin-perstner-67aa863b9" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="script.js"></script>
   </body>
