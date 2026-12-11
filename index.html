@@ -3,410 +3,367 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-      name="description"
-      content="Portfolio de Kevin Perstner, etudiant en informatique a Epitech Nancy a la recherche d'une alternance au Luxembourg."
-    >
-    <title>Kevin Perstner | Portfolio</title>
+    <meta name="description" content="Portfolio de Kévin Perstner, étudiant Bachelor Informatique à Epitech Nancy, orienté cybersécurité. Durcissement Windows 11 CIS déployé chez Dalkia (Groupe EDF).">
+    <meta name="theme-color" content="#06080c">
+    <meta property="og:title" content="Kévin Perstner | Cybersécurité & Systèmes">
+    <meta property="og:description" content="Étudiant Epitech Nancy orienté cybersécurité. Stage 4 mois dispo avril–juillet 2027, alternance 2027/2028.">
+    <title>Kévin Perstner | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="script.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2306080c'/><text x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%2335f2a4'>&gt;_</text></svg>">
   </head>
   <body>
-    <div class="page-shell">
-      <!-- Header principal avec le nom et la navigation -->
-      <header class="site-header">
-        <a class="brand" href="#top">Kevin Perstner</a>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Ouvrir le menu"
-        >
-          <span></span>
-          <span></span>
-        </button>
-        <nav class="site-nav" id="site-nav">
-          <a href="#about">Profil</a>
-          <a href="#journey">Parcours</a>
-          <a href="#projects">Projets</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Competences</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
-      <!-- Toutes les sections visibles du portfolio -->
-      <main id="top">
-        <!-- Hero: premiere impression du site -->
-        <section class="hero reveal">
-          <div class="hero-copy">
-            <p class="eyebrow">Etudiant Epitech Nancy</p>
-            <h1>
-              Je construis un profil tech
-              <span>polyvalent, concret et ambitieux.</span>
-            </h1>
-            <p class="hero-text">
-              Curieux, rigoureux et attire par l'innovation, je developpe mes
-              competences en web, Python et reseaux avec un objectif clair:
-              trouver une alternance en informatique au Luxembourg.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#contact">Me contacter</a>
-              <a class="button button-secondary" href="#journey">Voir mon parcours</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Retour en haut">
+        <span class="brand-prompt">kevin@perstner</span><span class="brand-path">:~$</span><span class="brand-caret"></span>
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="#projects">Projets</a>
+        <a href="#experience">Expérience</a>
+        <a href="#skills">Compétences</a>
+        <a href="#education">Formation</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="status-pill"><span class="dot"></span>Disponible · Stage avril → juillet 2027</p>
+          <h1>
+            Kévin<br><span class="glitch" data-text="Perstner">Perstner</span>
+          </h1>
+          <p class="hero-role">
+            <span class="mono accent">&gt;</span>
+            <span id="typed-role">Étudiant Epitech · Cybersécurité</span><span class="type-caret"></span>
+          </p>
+          <p class="hero-text">
+            Étudiant en 2<sup>e</sup> année du Bachelor Informatique à <strong>Epitech Nancy</strong>,
+            je me spécialise en <strong>cybersécurité</strong>. Mon script de durcissement
+            Windows 11 selon le <strong>CIS Benchmark</strong> est déployé chez
+            <strong>Dalkia (Groupe EDF), Direction Régionale Grand Est</strong>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="#projects">Voir mes projets <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost magnetic" href="#contact">Me contacter</a>
+            <a class="btn btn-icon magnetic" href="https://github.com/kevinperstner16-ui" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </a>
+            <a class="btn btn-icon magnetic" href="https://www.linkedin.com/in/k%C3%A9vin-perstner-67aa863b9" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Terminal animé -->
+        <div class="terminal tilt" aria-label="Démonstration du script de durcissement CIS">
+          <div class="terminal-bar">
+            <span class="tb-dot red"></span><span class="tb-dot yellow"></span><span class="tb-dot green"></span>
+            <span class="terminal-title">Administrateur : Windows PowerShell</span>
+          </div>
+          <pre class="terminal-body" id="terminal-body"></pre>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats reveal" aria-label="Chiffres clés">
+        <div class="stat"><strong data-count="96">0</strong><span>fonctions PowerShell<br>de durcissement</span></div>
+        <div class="stat"><strong data-count="16">0</strong><span>domaines CIS<br>couverts</span></div>
+        <div class="stat"><strong data-count="1368">0</strong><span>lignes de script<br>documentées</span></div>
+        <div class="stat stat-highlight"><strong>EDF</strong><span>déployé chez Dalkia<br>DR Grand Est</span></div>
+      </section>
+
+      <!-- PROJETS -->
+      <section class="section" id="projects">
+        <div class="section-head reveal">
+          <p class="section-index">01 / Projets</p>
+          <h2>Ce que j'ai construit</h2>
+        </div>
+
+        <!-- Projet phare -->
+        <article class="featured reveal spotlight">
+          <div class="featured-badges">
+            <span class="badge badge-live"><span class="dot"></span>Déployé en entreprise</span>
+            <span class="badge">Dalkia · Groupe EDF</span>
+            <span class="badge">Direction Régionale Grand Est</span>
+          </div>
+          <div class="featured-grid">
+            <div class="featured-copy">
+              <p class="card-kicker">Projet phare · Cybersécurité</p>
+              <h3>Durcissement Windows 11<br><span class="accent">CIS Benchmark</span></h3>
+              <p>
+                Script PowerShell qui applique automatiquement les recommandations du
+                <strong>CIS Benchmark Windows 11</strong> pour sécuriser un poste de travail.
+                Réalisé pendant mon stage au service cybersécurité de Dalkia (Groupe EDF),
+                il a été <strong>déployé sur les postes de la Direction Régionale Grand Est</strong>.
+              </p>
+              <ul class="check-list">
+                <li>Vérifie les droits administrateur avant toute action, applique chaque règle et affiche une trace <code>OK</code> pour chacune</li>
+                <li>Livré avec une <strong>procédure d'installation</strong>, une <strong>procédure de rollback</strong> et un <strong>rapport de test</strong></li>
+                <li>Pensé pour être exploité par une équipe : commenté, modulaire (96 fonctions), réversible</li>
+              </ul>
+              <div class="tag-row">
+                <span>PowerShell</span><span>CIS Benchmark</span><span>Windows 11</span><span>GPO / Registre</span><span>secedit</span><span>auditpol</span>
+              </div>
+              <p class="private-note mono">// dépôt privé, code présenté sur demande</p>
+            </div>
+            <div class="domains">
+              <p class="domains-title mono">$ Get-HardeningScope</p>
+              <ul class="domain-list">
+                <li>Politique de mots de passe</li>
+                <li>Verrouillage des comptes</li>
+                <li>Comptes intégrés (Admin / Invité)</li>
+                <li>LAPS</li>
+                <li>Authentification &amp; accès réseau</li>
+                <li>Pare-feu : profil domaine</li>
+                <li>Pare-feu : profil privé</li>
+                <li>Pare-feu : profil public</li>
+                <li>Audit &amp; journaux</li>
+                <li>Microsoft Defender</li>
+                <li>Règles ASR</li>
+                <li>Windows Update</li>
+                <li>Services à désactiver</li>
+                <li>BitLocker</li>
+                <li>Microsoft Edge</li>
+                <li>UAC &amp; SMB</li>
+              </ul>
             </div>
           </div>
+        </article>
 
-          <aside class="hero-card">
-            <p class="card-kicker">En ce moment</p>
-            <h2>Bachelor informatique</h2>
+        <div class="project-grid">
+          <article class="project-card reveal spotlight">
+            <div class="project-top">
+              <span class="project-icon mono">PS</span>
+              <span class="card-kicker">Systèmes · Automatisation</span>
+            </div>
+            <h3>Optimisation PC Windows</h3>
             <p>
-              Promotion 2025-2028 a Epitech Nancy, avec envie de monter vite en
-              autonomie sur des projets concrets.
+              Kit USB pour optimiser un PC Windows 10/11 neuf : détection du matériel et
+              installation des pilotes (NVIDIA / AMD / Intel), debloat, réglages performance.
+              Point de restauration et sauvegarde de chaque valeur modifiée, avec un script
+              d'annulation complet.
             </p>
-            <ul class="hero-facts">
-              <li>Nancy / Luxembourg</li>
-              <li>HTML, CSS, JavaScript, Python, Bash</li>
-              <li>Contenus numeriques, outils collaboratifs</li>
-            </ul>
-          </aside>
-        </section>
+            <div class="tag-row"><span>PowerShell</span><span>Batch</span><span>winget</span><span>Rollback</span></div>
+          </article>
 
-        <!-- Bloc profil: resume rapide de qui tu es -->
-        <section class="panel reveal" id="about">
-          <div class="section-heading">
-            <p class="eyebrow">Profil</p>
-            <h2>Un portfolio a mon image</h2>
-          </div>
-
-          <div class="about-grid">
-            <article class="glass-card">
-              <h3>Ce qui me definit</h3>
-              <p>
-                J'aime apprendre vite, comprendre comment les systemes
-                fonctionnent et transformer cette curiosite en resultats
-                concrets, que ce soit en developpement, en automatisation ou en
-                projet d'equipe.
-              </p>
-            </article>
-
-            <article class="glass-card">
-              <h3>Ce que je recherche</h3>
-              <p>
-                Une alternance ou je peux progresser techniquement, gagner en
-                responsabilite et construire un vrai niveau professionnel dans
-                un environnement stimulant.
-              </p>
-            </article>
-
-            <article class="glass-card metrics-card">
-              <h3>Mes points forts</h3>
-              <div class="metrics">
-                <div>
-                  <strong>3+</strong>
-                  <span>experiences terrain</span>
-                </div>
-                <div>
-                  <strong>4</strong>
-                  <span>axes principaux</span>
-                </div>
-                <div>
-                  <strong>B1</strong>
-                  <span>anglais operationnel</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- Bloc parcours: etudes, certifications et progression -->
-        <section class="panel reveal" id="journey">
-          <div class="section-heading">
-            <p class="eyebrow">Parcours</p>
-            <h2>Formation et progression</h2>
-          </div>
-
-          <div class="timeline">
-            <article class="timeline-item">
-              <span class="timeline-year">2018-2022</span>
-              <div>
-                <h3>Brevet des colleges</h3>
-                <p>College Georges Holderith, Farebersviller.</p>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <span class="timeline-year">2022-2025</span>
-              <div>
-                <h3>Baccalaureat STI2D, specialite SIN</h3>
-                <p>
-                  Lycee Charles Jully, Saint-Avold. Parcours tourne vers les
-                  systemes, l'information et le numerique.
-                </p>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <span class="timeline-year">2019-2023</span>
-              <div>
-                <h3>Jeune Sapeur-Pompier</h3>
-                <p>
-                  Formation validee avec modules utilite temporaire et incendie,
-                  experience qui a renforce discipline et sang-froid.
-                </p>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <span class="timeline-year"><h5>Certifications</h5></span>
-              <div>
-                <h3>Aeronautique et mer</h3>
-                <p>
-                  BIA, BIMER et brevet de pilote de drone, pour une approche
-                  technique orientee precision et responsabilite.
-                </p>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <span class="timeline-year">2025-2028</span>
-              <div>
-                <h3>Bachelor Epitech</h3>
-                <p>
-                  Etudes en informatique a Nancy avec projection vers un MSC et
-                  une alternance au Luxembourg.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- Bloc projets: ce que tu as deja realise et ce que ca t'a appris -->
-        <section class="panel reveal" id="projects">
-          <div class="section-heading">
-            <p class="eyebrow">Projets</p>
-            <h2>Ce que j'ai deja construit</h2>
-          </div>
-
-          <div class="cards-grid projects-grid">
-            <article class="experience-card project-card">
-              <p class="card-kicker">Web</p>
-              <h3>Premier portfolio</h3>
-              <p class="meta">HTML · CSS · JavaScript</p>
-              <p>
-                Creation de mon premier site personnel pour presenter mon
-                profil, structurer mes informations et travailler le design
-                responsive.
-              </p>
-              <ul class="project-tags">
-                <li>Interface</li>
-                <li>Responsive</li>
-                <li>Navigation</li>
-              </ul>
-            </article>
-
-            <article class="experience-card project-card">
-              <p class="card-kicker">Programmation</p>
-              <h3>Python, data et initiation a l'IA</h3>
-              <p class="meta">Python · Data · IA · Analyse</p>
-              <p>
-                Realisation de travaux autour de Python avec une approche
-                orientee logique, traitement de donnees et decouverte de sujets
-                lies a l'intelligence artificielle.
-              </p>
-              <ul class="project-tags">
-                <li>Python</li>
-                <li>Data</li>
-                <li>IA</li>
-              </ul>
-            </article>
-
-            <article class="experience-card project-card">
-              <p class="card-kicker">Developpement</p>
-              <h3>Scripting Lua en environnement multijoueur</h3>
-              <p class="meta">Lua · Logique metier · Personnalisation serveur</p>
-              <p>
-                Participation a la creation et a l'adaptation de scripts Lua
-                pour des environnements de jeu multijoueur, avec un travail sur
-                la logique, la personnalisation de fonctionnalites et
-                l'amelioration de l'experience utilisateur.
-              </p>
-              <ul class="project-tags">
-                <li>Lua</li>
-                <li>Scripting</li>
-                <li>Integration</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="improvement-card">
-            <h3>Ce que je veux montrer avec cette section</h3>
+          <article class="project-card reveal spotlight">
+            <div class="project-top">
+              <span class="project-icon mono">TS</span>
+              <span class="card-kicker">Web · Full-stack</span>
+            </div>
+            <h3>E&amp;K Immobilier</h3>
             <p>
-              L'objectif n'est pas seulement de lister des projets, mais de
-              montrer ce que j'ai appris, comment j'ai progresse et quelles
-              competences j'ai commence a construire en pratique.
+              Site d'agence immobilière : catalogue de biens, disponibilité en temps réel,
+              pages détaillées avec formulaire de demande, espace d'administration et
+              authentification.
             </p>
-          </div>
-        </section>
+            <div class="tag-row"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>PostgreSQL</span></div>
+            <div class="project-links">
+              <a href="https://kevinperstner16-ui.github.io/E-Kimmobilier/" target="_blank" rel="noreferrer">Voir le site ↗</a>
+              <a href="https://github.com/kevinperstner16-ui/E-Kimmobilier" target="_blank" rel="noreferrer">Code ↗</a>
+            </div>
+          </article>
 
-        <!-- Bloc experiences: stages, jobs et apprentissages -->
-        <section class="panel split-panel reveal" id="experience">
-          <div class="section-heading">
-            <p class="eyebrow">Experience</p>
-            <h2>Des environnements differents, la meme envie d'apprendre</h2>
-          </div>
+          <article class="project-card reveal spotlight">
+            <div class="project-top">
+              <span class="project-icon mono">LUA</span>
+              <span class="card-kicker">Scripting · Jeu multijoueur</span>
+            </div>
+            <h3>Scripts FiveM</h3>
+            <p>
+              Création et adaptation de scripts Lua / JavaScript pour serveurs multijoueurs FiveM :
+              logique métier, personnalisation de fonctionnalités et expérience joueur.
+            </p>
+            <div class="tag-row"><span>Lua</span><span>JavaScript</span><span>Client / Serveur</span></div>
+          </article>
 
-          <div class="cards-grid">
-            <article class="experience-card">
-              <p class="card-kicker">Stage</p>
-              <h3>Eltech</h3>
-              <p class="meta">Fevrier 2022 · Sarreguemines</p>
-              <p>
-                Premiere immersion professionnelle, utile pour comprendre les
-                exigences du terrain et les rythmes d'une entreprise.
-              </p>
-            </article>
+          <article class="project-card reveal spotlight">
+            <div class="project-top">
+              <span class="project-icon mono">EPI</span>
+              <span class="card-kicker">Epitech · Pédagogie par projets</span>
+            </div>
+            <h3>Projets Epitech</h3>
+            <p>
+              Algorithmique, développement web et API, bases de données SQL / MySQL,
+              programmation orientée objet, environnements Linux et Bash.
+            </p>
+            <div class="tag-row"><span>C / C++</span><span>Python</span><span>SQL</span><span>Linux</span><span>Bash</span></div>
+          </article>
+        </div>
+      </section>
 
-            <article class="experience-card">
-              <p class="card-kicker">Job d'ete</p>
-              <h3>SNHBM</h3>
-              <p class="meta">Juillet-Aout 2024 · Juillet 2025 · Luxembourg</p>
-              <p>
-                Experience repetee qui montre ma fiabilite, ma capacite
-                d'adaptation et mon attachement au monde professionnel
-                luxembourgeois.
-              </p>
-            </article>
+      <!-- EXPERIENCE -->
+      <section class="section" id="experience">
+        <div class="section-head reveal">
+          <p class="section-index">02 / Expérience</p>
+          <h2>Sur le terrain</h2>
+        </div>
 
-            <article class="experience-card">
-              <p class="card-kicker">Job d'ete</p>
+        <ol class="timeline">
+          <li class="tl-item tl-major reveal">
+            <div class="tl-date mono">Juin 2026</div>
+            <div class="tl-card spotlight">
+              <div class="tl-head">
+                <h3>Dalkia · Groupe EDF</h3>
+                <span class="badge badge-live"><span class="dot"></span>Cybersécurité</span>
+              </div>
+              <p class="meta">Stagiaire, service cybersécurité · Nancy, Direction Régionale Grand Est</p>
+              <ul class="check-list">
+                <li>Contribution à des <strong>audits et contrôles de sécurité</strong></li>
+                <li>Durcissement et conformité de postes <strong>Windows 11 selon le CIS Benchmark</strong> : script déployé sur la DR Grand Est</li>
+                <li>Documentation technique et <strong>schémas réseau</strong></li>
+                <li>Sensibilisation à la sécurisation des infrastructures, des accès et des données</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-date mono">2024 – 2026</div>
+            <div class="tl-card spotlight">
               <h3>Archi Tech Lighting</h3>
-              <p class="meta">Aout 2024 · Juillet-Aout 2025 · Bertrange</p>
-              <p>
-                Travail en contexte concret, avec sens du detail et esprit
-                d'equipe, dans un cadre exigeant.
-              </p>
-            </article>
-          </div>
-
-          <div class="improvement-card">
-            <h3>Ce que j'ai appris en progressant</h3>
-            <p>
-              Au fil de mes experiences et de mes projets, j'ai developpe une
-              vraie polyvalence: travailler serieusement, apprendre vite,
-              communiquer simplement et rester constant meme quand le contexte
-              change.
-            </p>
-          </div>
-        </section>
-
-        <!-- Bloc competences: tech, communication et qualites -->
-        <section class="panel reveal" id="skills">
-          <div class="section-heading">
-            <p class="eyebrow">Competences</p>
-            <h2>Mon socle technique et humain</h2>
-          </div>
-
-          <div class="skills-layout">
-            <div class="skill-column">
-              <h3>Tech</h3>
-              <ul class="chip-list">
-                <li>HTML / CSS</li>
-                <li>JavaScript</li>
-                <li>Python</li>
-                <li>Bash</li>
-                <li>Reseaux</li>
-                <li>Microsoft 365</li>
-                <li>Lua</li>
-              </ul>
+              <p class="meta">Gestionnaire de commandes (job étudiant) · Bertrange / Dudelange, Luxembourg</p>
+              <p>Préparation et expédition des commandes, inventaires, suivi des stocks et organisation logistique.</p>
             </div>
-
-            <div class="skill-column">
-              <h3>Communication</h3>
-              <ul class="chip-list">
-                <li>Francais courant</li>
-                <li>Anglais B1</li>
-                <li>Allemand scolaire</li>
-                <li>Latin scolaire</li>
-                <li>Creation de contenus</li>
-              </ul>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-date mono">2024 &amp; 2025</div>
+            <div class="tl-card spotlight">
+              <h3>SNHBM</h3>
+              <p class="meta">Assistant administratif, département RH (job étudiant) · Luxembourg</p>
+              <p>Gestion documentaire RH, classement, suivi administratif et communication avec les interlocuteurs.</p>
             </div>
-
-            <div class="skill-column">
-              <h3>Qualites</h3>
-              <ul class="bullet-list">
-                <li>Curiosite technique</li>
-                <li>Rigueur dans l'execution</li>
-                <li>Volonte de progression constante</li>
-                <li>Capacite a travailler en equipe</li>
-              </ul>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-date mono">Fév. 2022</div>
+            <div class="tl-card spotlight">
+              <h3>Eltech</h3>
+              <p class="meta">Stage d'observation · Sarreguemines</p>
+              <p>Première immersion professionnelle dans le secteur électrique.</p>
             </div>
-          </div>
-        </section>
+          </li>
+        </ol>
+      </section>
 
-        <!-- Bloc contact: infos directes + formulaire -->
-        <section class="panel contact-panel reveal" id="contact">
-          <div class="section-heading">
-            <p class="eyebrow">Contact</p>
-            <h2>On peut construire la suite ensemble</h2>
-          </div>
+      <!-- COMPETENCES -->
+      <section class="section" id="skills">
+        <div class="section-head reveal">
+          <p class="section-index">03 / Compétences</p>
+          <h2>Ma boîte à outils</h2>
+        </div>
 
-          <div class="contact-layout">
-            <div class="contact-copy">
-              <p>
-                Je suis joignable pour une alternance, une prise de contact ou
-                simplement pour echanger autour d'un projet tech.
-              </p>
-              <ul class="contact-list">
-                <li>
-                  <span>Email</span>
-                  <a href="mailto:kevin.perstner@epitech.eu">kevin.perstner@epitech.eu</a>
-                </li>
-                <li>
-                  <span>LinkedIn</span>
-                  <a href="https://www.linkedin.com/in/kévin-perstner-67aa863b9?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noreferrer">
-                    linkedin.com/in/kevinperstner
-                  </a>
-                </li>
-                <li>
-                  <span>Zone</span>
-                  <strong>Nancy / Luxembourg</strong>
-                </li>
-              </ul>
+        <div class="skills-grid">
+          <article class="skill-card reveal spotlight">
+            <h3><span class="mono accent">#</span> Cybersécurité &amp; systèmes</h3>
+            <ul class="chip-list">
+              <li>Durcissement CIS</li><li>Windows 11</li><li>Linux</li><li>Bash</li><li>PowerShell</li>
+              <li>Administration systèmes &amp; réseaux</li><li>Audit de sécurité</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal spotlight">
+            <h3><span class="mono accent">#</span> Développement</h3>
+            <ul class="chip-list">
+              <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML / CSS</li><li>PHP</li>
+              <li>SQL / MySQL</li><li>API</li><li>Lua</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal spotlight">
+            <h3><span class="mono accent">#</span> Documentation &amp; méthode</h3>
+            <ul class="chip-list">
+              <li>Documentation technique</li><li>Schémas réseau</li><li>Procédures &amp; rollback</li>
+              <li>Analyse de problèmes</li><li>Microsoft 365</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal spotlight">
+            <h3><span class="mono accent">#</span> Langues</h3>
+            <div class="lang">
+              <div class="lang-row"><span>Français</span><span class="mono">natif</span></div>
+              <div class="bar"><i style="--w:100%"></i></div>
+              <div class="lang-row"><span>Anglais</span><span class="mono">B1</span></div>
+              <div class="bar"><i style="--w:60%"></i></div>
+              <div class="lang-row"><span>Allemand</span><span class="mono">A2</span></div>
+              <div class="bar"><i style="--w:35%"></i></div>
             </div>
+          </article>
+        </div>
 
-            <form
-              class="contact-form"
-              action="mailto:kevin.perstner@epitech.eu"
-              method="post"
-              enctype="text/plain"
-            >
-              <label for="name">Nom</label>
-              <input type="text" id="name" name="name" placeholder="Votre nom" required>
+        <div class="qualities reveal">
+          <span>Autonomie</span><span>Adaptabilité</span><span>Esprit d'équipe</span>
+          <span>Curiosité</span><span>Analyse</span><span>Communication</span>
+        </div>
+      </section>
 
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="Votre email" required>
+      <!-- FORMATION -->
+      <section class="section" id="education">
+        <div class="section-head reveal">
+          <p class="section-index">04 / Formation</p>
+          <h2>Parcours &amp; certifications</h2>
+        </div>
 
-              <label for="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                placeholder="Votre message..."
-                required
-              ></textarea>
+        <div class="edu-grid">
+          <article class="edu-card reveal spotlight">
+            <p class="tl-date mono">2025 – 2028</p>
+            <h3>Epitech Nancy</h3>
+            <p class="meta">Bachelor Informatique · 2<sup>e</sup> année</p>
+            <p>Programmation &amp; algorithmique, bases de données &amp; API, administration systèmes &amp; réseaux, développement web, cybersécurité, data &amp; IA.</p>
+          </article>
+          <article class="edu-card reveal spotlight">
+            <p class="tl-date mono">2025</p>
+            <h3>Lycée Charles Jully</h3>
+            <p class="meta">Baccalauréat STI2D, spécialité SIN · Mention Assez bien</p>
+            <p>Systèmes d'information et numérique, Saint-Avold.</p>
+          </article>
+          <article class="edu-card reveal spotlight">
+            <p class="tl-date mono">Certifications</p>
+            <h3>Hors informatique</h3>
+            <ul class="cert-list">
+              <li>BIA, Brevet d'Initiation Aéronautique</li>
+              <li>BIMER, Brevet d'Initiation à la Mer</li>
+              <li>Brevet de pilote de drone</li>
+              <li>Jeune Sapeur-Pompier (2019 – 2023)</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-              <button class="button button-primary" type="submit">Envoyer</button>
-            </form>
+      <!-- CONTACT -->
+      <section class="section contact" id="contact">
+        <div class="contact-card reveal">
+          <p class="section-index">05 / Contact</p>
+          <h2>Vous cherchez un stagiaire<br><span class="accent">en cybersécurité ?</span></h2>
+          <p class="contact-text">
+            Je recherche un <strong>stage conventionné de 4 mois consécutifs (avril → juillet 2027)</strong>,
+            puis une <strong>alternance en 3<sup>e</sup> année (2027/2028)</strong>, idéalement au sein
+            d'une équipe IT / cybersécurité au Luxembourg ou dans le Grand Est.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary magnetic" href="mailto:kevin.perstner16@gmail.com">kevin.perstner16@gmail.com</a>
+            <button class="btn btn-ghost magnetic" type="button" id="copy-email" data-email="kevin.perstner16@gmail.com">Copier l'email</button>
           </div>
-        </section>
-      </main>
+          <ul class="contact-meta mono">
+            <li><span>loc</span> Nancy · Luxembourg</li>
+            <li><span>permis</span> B + véhicule</li>
+            <li><a href="https://www.linkedin.com/in/k%C3%A9vin-perstner-67aa863b9" target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/kevinperstner16-ui" target="_blank" rel="noreferrer">GitHub ↗</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
 
-      <!-- Footer simple avec l'annee mise a jour en JS -->
-      <footer class="site-footer">
-        <p>Portfolio de Kevin Perstner · <span id="current-year"></span></p>
-      </footer>
-    </div>
+    <footer class="site-footer mono">
+      <span>© <span id="current-year"></span> Kévin Perstner</span>
+      <span>Fait à la main · HTML / CSS / JS</span>
+    </footer>
 
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="script.js"></script>
   </body>
 </html>
