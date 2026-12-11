@@ -300,3 +300,527 @@ $("#copy-email")?.addEventListener("click", async (e) => {
   init();
   draw();
 })();
+
+
+// ==========================================================
+// AJOUTS : boot, progression, titres décryptés, schéma réseau,
+// avant/après, terminal interactif, cartes 3D
+// ==========================================================
+
+// ---------- Écran de boot (une fois par session) ----------
+(function boot() {
+  const el = $("#boot");
+  if (!el) return;
+  if (reduceMotion || sessionStorage.getItem("kp-booted")) { el.remove(); return; }
+  sessionStorage.setItem("kp-booted", "1");
+  document.body.classList.add("booting");
+  const log = $("#boot-log");
+  const fill = $("#boot-fill");
+  const lines = [
+    ["b-title", "KP-OS 2.7 · kevin-perstner.portfolio"],
+    ["", "Initialisation du système..."],
+    ["b-ok", "[ OK ] Profil chargé : Kévin Perstner"],
+    ["b-ok", "[ OK ] Formation : Epitech Nancy, Bachelor 2e année"],
+    ["b-ok", "[ OK ] Module cybersécurité ............ actif"],
+    ["b-ok", "[ OK ] Durcissement CIS Windows 11 ...... déployé"],
+    ["b-ok", "[ OK ] Dalkia · Groupe EDF · DR Grand Est"],
+    ["", "Vérification des accès..."],
+    ["b-final", "ACCÈS AUTORISÉ"],
+  ];
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    el.classList.add("hide");
+    document.body.classList.remove("booting");
+    setTimeout(() => el.remove(), 700);
+  };
+  el.addEventListener("click", finish);
+  window.addEventListener("keydown", finish, { once: true });
+  (async () => {
+    for (let i = 0; i < lines.length; i++) {
+      if (done) return;
+      const [cls, text] = lines[i];
+      const row = document.createElement("div");
+      const span = document.createElement("span");
+      span.className = cls;
+      row.appendChild(span);
+      log.appendChild(row);
+      for (const ch of text) {
+        if (done) return;
+        span.textContent += ch;
+        await wait(9);
+      }
+      fill.style.width = `${((i + 1) / lines.length) * 100}%`;
+      await wait(110);
+    }
+    await wait(550);
+    finish();
+  })();
+})();
+
+// ---------- Barre de progression du scroll ----------
+const scrollFill = $("#scroll-fill");
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  scrollFill.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+}
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
+
+// ---------- Titres qui se décryptent ----------
+const glyphs = "!<>-_\\/[]{}=+*^?#$%&01";
+function scramble(el) {
+  const final = el.textContent;
+  const queue = [...final].map((c, i) => ({
+    c,
+    start: Math.floor(Math.random() * 10),
+    end: Math.floor(Math.random() * 14) + 10 + i * 0.7,
+  }));
+  let frame = 0;
+  el.classList.add("scrambling");
+  const tick = () => {
+    let text = "";
+    let complete = 0;
+    for (const q of queue) {
+      if (q.c === " " || frame >= q.end) { text += q.c; complete++; }
+      else if (frame >= q.start) text += glyphs[Math.floor(Math.random() * glyphs.length)];
+      else text += q.c;
+    }
+    el.textContent = text;
+    frame++;
+    if (complete < queue.length) setTimeout(tick, 28);
+    else { el.textContent = final; el.classList.remove("scrambling"); }
+  };
+  tick();
+}
+if (!reduceMotion) {
+  const scrambleObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      scrambleObserver.unobserve(entry.target);
+      setTimeout(() => scramble(entry.target), 150);
+    });
+  }, { threshold: 0.6 });
+  $$(".section-head h2").filter((h) => h.children.length === 0).forEach((h) => scrambleObserver.observe(h));
+}
+
+// ---------- Cartes qui s'inclinent en 3D ----------
+if (finePointer && !reduceMotion) {
+  $$(".project-card, .edu-card, .skill-card").forEach((card) => {
+    card.addEventListener("pointerenter", () => card.classList.add("tilt-card"));
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+}
+
+// ---------- Schéma réseau animé ----------
+(function netmap() {
+  const svg = $("#netmap");
+  if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+
+  const admin = { x: 110, y: 220, w: 190, h: 66 };
+  const net = { x: 420, y: 220, w: 160, h: 66 };
+  const pcs = [];
+  [700, 885].forEach((x, ci) => [55, 165, 275, 385].forEach((y, ri) => pcs.push({ x, y, w: 150, h: 58, id: ci * 4 + ri + 1 })));
+
+  const curve = (a, b) => {
+    const mx = (a.x + b.x) / 2;
+    return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`;
+  };
+  const right = (n) => ({ x: n.x + n.w / 2, y: n.y });
+  const left = (n) => ({ x: n.x - n.w / 2, y: n.y });
+
+  const linkLayer = mk("g", {}, svg);
+  const packetLayer = mk("g", {}, svg);
+  const nodeLayer = mk("g", {}, svg);
+
+  const mainLink = mk("path", { d: curve(right(admin), left(net)), class: "link" }, linkLayer);
+  const pcLinks = pcs.map((p) => mk("path", { d: curve(right(net), left(p)), class: "link" }, linkLayer));
+
+  mk("circle", { cx: admin.x, cy: admin.y, r: 48, class: "pulse-ring" }, nodeLayer);
+
+  function node(n, label, sub, cls, iconPath) {
+    const g = mk("g", { class: `node ${cls}`, transform: `translate(${n.x - n.w / 2},${n.y - n.h / 2})` }, nodeLayer);
+    mk("rect", { class: "node-box", width: n.w, height: n.h, rx: 10 }, g);
+    mk("path", { class: "node-icon", d: iconPath(n.h) }, g);
+    const t = mk("text", { class: "node-label", x: 46, y: n.h / 2 - 3 }, g);
+    t.textContent = label;
+    const s = mk("text", { class: "node-sub", x: 46, y: n.h / 2 + 14 }, g);
+    s.textContent = sub;
+    return { g, s };
+  }
+  const iconTerminal = (h) => `M14 ${h / 2 - 11} h22 v22 h-22 Z M18 ${h / 2 - 4} l4 4 l-4 4 M25 ${h / 2 + 5} h6`;
+  const iconSwitch = (h) => `M13 ${h / 2 - 9} h24 v7 h-24 Z M13 ${h / 2 + 2} h24 v7 h-24 Z M17 ${h / 2 - 5.5} h2 M17 ${h / 2 + 5.5} h2`;
+  const iconPc = (h) => `M14 ${h / 2 - 10} h22 v15 h-22 Z M21 ${h / 2 + 9} h8 M25 ${h / 2 + 5} v4`;
+
+  node(admin, "Poste admin", "script_securite.ps1", "node-core", iconTerminal);
+  node(net, "Réseau DR", "Grand Est", "", iconSwitch);
+  const pcNodes = pcs.map((p) => node(p, `Poste ${String(p.id).padStart(2, "0")}`, "non durci", "pc", iconPc));
+
+  const counter = $("#net-count");
+  let token = 0;
+
+  function reset() {
+    mainLink.classList.remove("lit");
+    pcLinks.forEach((l) => l.classList.remove("lit"));
+    pcNodes.forEach((n) => { n.g.classList.remove("ok"); n.s.textContent = "non durci"; });
+    packetLayer.replaceChildren();
+    counter.textContent = "0";
+  }
+
+  function packet(path, duration, my) {
+    return new Promise((resolve) => {
+      const dot = mk("circle", { r: 5, class: "packet" }, packetLayer);
+      const length = path.getTotalLength();
+      const t0 = performance.now();
+      const step = (now) => {
+        if (my !== token) { dot.remove(); return resolve(false); }
+        const p = Math.min((now - t0) / duration, 1);
+        const pt = path.getPointAtLength(length * p);
+        dot.setAttribute("cx", pt.x);
+        dot.setAttribute("cy", pt.y);
+        if (p < 1) requestAnimationFrame(step);
+        else { dot.remove(); resolve(true); }
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  async function run() {
+    const my = ++token;
+    reset();
+    let count = 0;
+    const markOk = (i) => {
+      pcNodes[i].g.classList.add("ok");
+      pcNodes[i].s.textContent = "conforme CIS";
+      counter.textContent = String(++count);
+    };
+    if (reduceMotion) {
+      mainLink.classList.add("lit");
+      pcLinks.forEach((l) => l.classList.add("lit"));
+      pcs.forEach((_, i) => markOk(i));
+      return;
+    }
+    await wait(400);
+    mainLink.classList.add("lit");
+    if (!(await packet(mainLink, 900, my))) return;
+    await Promise.all(pcs.map(async (_, i) => {
+      await wait(i * 200);
+      if (my !== token) return;
+      pcLinks[i].classList.add("lit");
+      if (await packet(pcLinks[i], 850, my)) markOk(i);
+    }));
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); run(); }
+  }, { threshold: 0.45 });
+  obs.observe(svg);
+  $("#net-replay")?.addEventListener("click", run);
+})();
+
+// ---------- Avant / après ----------
+(function compare() {
+  const sw = $(".switch");
+  if (!sw) return;
+  const items = $$("#compare-list li");
+  const num = $("#gauge-num");
+  const fill = $("#gauge-fill");
+  const C = 326.7;
+  let token = 0;
+
+  function setGauge(n) {
+    num.textContent = n;
+    fill.style.strokeDashoffset = C * (1 - n / items.length);
+    fill.style.stroke = n === items.length ? "var(--accent)" : n > items.length / 2 ? "var(--warn)" : "var(--danger)";
+    fill.style.opacity = n === 0 ? "0" : "1";
+  }
+
+  async function go(state) {
+    const my = ++token;
+    sw.classList.toggle("after", state === "after");
+    $$(".switch-btn", sw).forEach((b) => b.classList.toggle("active", b.dataset.state === state));
+    if (state === "after") {
+      for (let i = 0; i < items.length; i++) {
+        if (my !== token) return;
+        items[i].classList.add("on");
+        setGauge(i + 1);
+        await wait(reduceMotion ? 0 : 130);
+      }
+    } else {
+      for (let i = items.length - 1; i >= 0; i--) {
+        if (my !== token) return;
+        items[i].classList.remove("on");
+        setGauge(i);
+        await wait(reduceMotion ? 0 : 45);
+      }
+    }
+  }
+
+  $$(".switch-btn", sw).forEach((b) => b.addEventListener("click", () => go(b.dataset.state)));
+  setGauge(0);
+
+  const obs = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); setTimeout(() => go("after"), 900); }
+  }, { threshold: 0.5 });
+  obs.observe($(".compare"));
+})();
+
+// ---------- Terminal interactif ----------
+(function shell() {
+  const out = $("#shell-out");
+  const form = $("#shell-form");
+  const input = $("#shell-input");
+  const body = $("#shell-body");
+  const term = $(".shell");
+  if (!form) return;
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const print = (html, cls = "") => {
+    const d = document.createElement("div");
+    if (cls) d.className = cls;
+    d.innerHTML = html;
+    out.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+    return d;
+  };
+
+  const L = (cls, html) => [cls, html];
+  const GAP = ["s-gap", ""];
+
+  const commands = {
+    help: () => [
+      L("s-head", "Commandes disponibles"),
+      L("", "  whoami      qui je suis"),
+      L("", "  cis         le projet phare (déployé chez Dalkia)"),
+      L("", "  scan        lancer un audit du poste"),
+      L("", "  projets     mes autres projets"),
+      L("", "  experience  mon parcours pro"),
+      L("", "  skills      mes compétences"),
+      L("", "  formation   mes études"),
+      L("", "  dispo       mes disponibilités"),
+      L("", "  contact     me joindre"),
+      L("", "  ls / cat    fouiller un peu..."),
+      L("", "  matrix      ;)"),
+      L("", "  clear       effacer l'écran"),
+    ],
+    whoami: () => [
+      L("s-ok", "Kévin Perstner"),
+      L("", "Étudiant en 2e année du Bachelor Informatique à Epitech Nancy."),
+      L("", "Orienté cybersécurité : systèmes, réseaux, durcissement de postes."),
+      L("s-info", "Basé entre Nancy et le Luxembourg · Permis B + véhicule"),
+    ],
+    cis: () => [
+      L("s-head", "Durcissement Windows 11 · CIS Benchmark"),
+      L("", "Script PowerShell qui applique automatiquement les recommandations"),
+      L("", "du CIS Benchmark Windows 11 : 96 fonctions, 16 domaines."),
+      L("s-ok", "✓ Déployé chez Dalkia · Groupe EDF · Direction Régionale Grand Est"),
+      L("s-info", "Livré avec procédure d'installation, rollback et rapport de test."),
+      L("s-info", "Tape « scan » pour voir ce qu'il vérifie."),
+    ],
+    projets: () => [
+      L("s-head", "Projets"),
+      L("", "  [1] Durcissement Windows 11 CIS   PowerShell · déployé en entreprise"),
+      L("", "  [2] Optimisation PC Windows       PowerShell · Batch · winget"),
+      L("", `  [3] E&amp;K Immobilier               Next.js · TypeScript · <a href="https://kevinperstner16-ui.github.io/E-Kimmobilier/" target="_blank" rel="noreferrer">voir le site</a>`),
+      L("", "  [4] Scripts FiveM                 Lua · JavaScript"),
+    ],
+    experience: () => [
+      L("s-head", "Expérience"),
+      L("s-ok", "  2026  Dalkia · Groupe EDF, stagiaire cybersécurité (Nancy)"),
+      L("", "  2024-26  Archi Tech Lighting, gestionnaire de commandes (Luxembourg)"),
+      L("", "  2024-25  SNHBM, assistant administratif RH (Luxembourg)"),
+      L("", "  2022  Eltech, stage d'observation (Sarreguemines)"),
+    ],
+    skills: () => [
+      L("s-head", "Compétences"),
+      L("", "  sécu     CIS · Windows 11 · Linux · Bash · PowerShell · audit"),
+      L("", "  dev      Python · JS/TS · HTML/CSS · PHP · SQL · API · Lua"),
+      L("", "  méthode  documentation technique · schémas réseau · rollback"),
+      L("", "  langues  français (natif) · anglais B1 · allemand A2"),
+    ],
+    formation: () => [
+      L("s-head", "Formation"),
+      L("", "  2025-2028  Epitech Nancy, Bachelor Informatique"),
+      L("", "  2025       Bac STI2D SIN, mention AB (Saint-Avold)"),
+      L("s-info", "  + BIA · BIMER · pilote de drone · Jeune Sapeur-Pompier"),
+    ],
+    dispo: () => [
+      L("s-ok", "● Stage conventionné : 4 mois, avril → juillet 2027"),
+      L("s-ok", "● Alternance : 3e année, 2027/2028"),
+      L("s-info", "Idéalement IT / cybersécurité, Luxembourg ou Grand Est."),
+    ],
+    contact: () => [
+      L("s-head", "Contact"),
+      L("", `  email     <a href="mailto:kevin.perstner16@gmail.com">kevin.perstner16@gmail.com</a>`),
+      L("", `  linkedin  <a href="https://www.linkedin.com/in/k%C3%A9vin-perstner-67aa863b9" target="_blank" rel="noreferrer">kévin-perstner</a>`),
+      L("", `  github    <a href="https://github.com/kevinperstner16-ui" target="_blank" rel="noreferrer">kevinperstner16-ui</a>`),
+    ],
+    ls: () => [L("", '<span class="s-head">projets/</span>  <span class="s-head">cis/</span>  cv.txt  contact.txt  secret.txt')],
+    date: () => [L("", esc(new Date().toLocaleString("fr-FR")))],
+    exit: () => {
+      setTimeout(() => $("#contact").scrollIntoView({ behavior: "smooth" }), 600);
+      return [L("s-warn", "Pas si vite... il reste la section contact ↓")];
+    },
+  };
+  const aliases = { dalkia: "experience", xp: "experience", projects: "projets", clear: null };
+
+  const history = [];
+  let hIndex = 0;
+  let busy = false;
+
+  async function printLines(lines) {
+    for (const [cls, html] of lines) {
+      print(html, cls);
+      await wait(reduceMotion ? 0 : 28);
+    }
+  }
+
+  async function scan() {
+    print("Analyse du poste en cours...", "s-info");
+    const bar = print("", "s-ok");
+    for (let p = 0; p <= 100; p += 4) {
+      const n = Math.round(p / 5);
+      bar.textContent = `[${"#".repeat(n)}${"-".repeat(20 - n)}] ${p}%`;
+      await wait(reduceMotion ? 0 : 35);
+    }
+    await printLines([
+      L("s-ok", "[+] Politique de mots de passe ....... conforme"),
+      L("s-ok", "[+] Verrouillage des comptes ......... conforme"),
+      L("s-ok", "[+] Pare-feu (3 profils) ............. conforme"),
+      L("s-ok", "[+] Defender + règles ASR ............ conforme"),
+      L("s-ok", "[+] Audit et journaux ................ conforme"),
+      L("s-ok", "[+] BitLocker ........................ conforme"),
+      L("", '<span class="s-ok">Résultat : poste durci selon le CIS Benchmark.</span>'),
+    ]);
+  }
+
+  function matrix(ms = 4500) {
+    const c = $("#matrix");
+    const ctx = c.getContext("2d");
+    c.style.top = `${body.scrollTop}px`;
+    c.style.height = `${body.clientHeight}px`;
+    c.width = body.clientWidth;
+    c.height = body.clientHeight;
+    const size = 14;
+    const drops = Array.from({ length: Math.floor(c.width / size) }, () => Math.random() * -30);
+    const chars = "アカサタナハマヤラワ0123456789KPCIS<>/{}";
+    c.classList.add("on");
+    const t0 = performance.now();
+    const step = () => {
+      ctx.fillStyle = "rgba(6, 8, 12, 0.14)";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#35f2a4";
+      ctx.font = `${size}px "JetBrains Mono", monospace`;
+      drops.forEach((y, i) => {
+        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, y * size);
+        if (y * size > c.height && Math.random() > 0.96) drops[i] = 0;
+        drops[i] += 1;
+      });
+      if (performance.now() - t0 < ms) setTimeout(step, 45);
+      else { c.classList.remove("on"); setTimeout(() => ctx.clearRect(0, 0, c.width, c.height), 450); }
+    };
+    step();
+  }
+
+  async function run(raw) {
+    const line = raw.trim();
+    print(esc(line), "s-cmd");
+    if (!line) return;
+    history.push(line);
+    hIndex = history.length;
+    const [name, ...args] = line.split(/\s+/);
+    const cmd = name.toLowerCase();
+
+    if (cmd === "clear") { out.replaceChildren(); return; }
+    if (cmd === "matrix") { matrix(); await printLines([L("s-ok", "Wake up, visiteur...")]); return; }
+    if (cmd === "scan") { await scan(); return; }
+    if (cmd === "echo") { await printLines([L("", esc(args.join(" ")))]); return; }
+    if (cmd === "github" || cmd === "linkedin") {
+      window.open(cmd === "github" ? "https://github.com/kevinperstner16-ui" : "https://www.linkedin.com/in/k%C3%A9vin-perstner-67aa863b9", "_blank", "noopener");
+      await printLines([L("s-ok", `Ouverture de ${cmd}...`)]);
+      return;
+    }
+    if (cmd === "sudo") {
+      term.classList.remove("shake");
+      void term.offsetWidth;
+      term.classList.add("shake");
+      if (/rm\s+-rf/.test(line)) {
+        await printLines([
+          L("s-err", "ACCÈS REFUSÉ"),
+          L("s-warn", "Bien tenté. Ce poste est durci CIS : action bloquée et journalisée."),
+        ]);
+      } else {
+        await printLines([L("s-err", "visiteur n'est pas dans le fichier sudoers. Cet incident sera signalé.")]);
+      }
+      return;
+    }
+    if (cmd === "cat") {
+      const file = (args[0] || "").toLowerCase();
+      if (file === "cv.txt") return printLines([...commands.whoami(), GAP, ...commands.dispo()]);
+      if (file === "contact.txt") return printLines(commands.contact());
+      if (file === "secret.txt") return printLines([L("s-err", "cat: secret.txt: Permission refusée"), L("s-info", "(un indice : sudo ?)")]);
+      return printLines([L("s-err", `cat: ${esc(args[0] || "")}: fichier introuvable`)]);
+    }
+    if (cmd === "cd") return printLines([L("s-info", "Pas besoin de bouger : tout est ici. Essaie « ls ».")]);
+
+    const key = aliases[cmd] || cmd;
+    if (commands[key]) return printLines(commands[key]());
+    return printLines([L("s-err", `commande introuvable : ${esc(name)}`), L("s-info", "Tape « help » pour la liste des commandes.")]);
+  }
+
+  async function submit(value) {
+    if (busy) return;
+    busy = true;
+    input.value = "";
+    await run(value);
+    print("", "s-gap");
+    busy = false;
+  }
+
+  form.addEventListener("submit", (e) => { e.preventDefault(); submit(input.value); });
+
+  const known = [...Object.keys(commands), "scan", "matrix", "clear", "cat", "echo", "sudo", "github", "linkedin", "dalkia"];
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp" && history.length) {
+      e.preventDefault();
+      hIndex = Math.max(0, hIndex - 1);
+      input.value = history[hIndex];
+    } else if (e.key === "ArrowDown" && history.length) {
+      e.preventDefault();
+      hIndex = Math.min(history.length, hIndex + 1);
+      input.value = history[hIndex] || "";
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      const v = input.value.toLowerCase();
+      const match = known.filter((k) => k.startsWith(v));
+      if (v && match.length === 1) input.value = match[0];
+      else if (v && match.length > 1) print(match.join("  "), "s-info");
+    }
+  });
+
+  body.addEventListener("click", () => {
+    if (!window.getSelection().toString()) input.focus({ preventScroll: true });
+  });
+  $$(".shell-hints button").forEach((b) => b.addEventListener("click", () => {
+    submit(b.dataset.cmd);
+    input.focus({ preventScroll: true });
+  }));
+
+  print("KP-shell 1.0 · portfolio de Kévin Perstner", "s-head");
+  print("Tape « help » pour commencer. (↑ historique · Tab complétion)", "s-info");
+  print("", "s-gap");
+})();

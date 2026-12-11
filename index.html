@@ -15,6 +15,14 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2306080c'/><text x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%2335f2a4'>&gt;_</text></svg>">
   </head>
   <body>
+    <div id="boot" class="boot" aria-hidden="true">
+      <div class="boot-inner">
+        <pre id="boot-log" class="boot-log"></pre>
+        <div class="boot-bar"><i id="boot-fill"></i></div>
+        <p class="boot-skip">clic ou touche pour passer</p>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><i id="scroll-fill"></i></div>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="cursor-glow" aria-hidden="true"></div>
 
@@ -24,9 +32,10 @@
       </a>
       <nav class="site-nav" id="site-nav">
         <a href="#projects">Projets</a>
+        <a href="#impact">Impact</a>
         <a href="#experience">Expérience</a>
         <a href="#skills">Compétences</a>
-        <a href="#education">Formation</a>
+        <a href="#shell">Terminal</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
@@ -81,6 +90,13 @@
         <div class="stat"><strong data-count="1368">0</strong><span>lignes de script<br>documentées</span></div>
         <div class="stat stat-highlight"><strong>EDF</strong><span>déployé chez Dalkia<br>DR Grand Est</span></div>
       </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>CIS Benchmark</span><span>PowerShell</span><span>Windows 11</span><span>Durcissement</span><span>Pare-feu</span><span>BitLocker</span><span>Règles ASR</span><span>Audit</span><span>Linux</span><span>Bash</span><span>Python</span><span>Réseaux</span><span>LAPS</span><span>Defender</span>
+          <span>CIS Benchmark</span><span>PowerShell</span><span>Windows 11</span><span>Durcissement</span><span>Pare-feu</span><span>BitLocker</span><span>Règles ASR</span><span>Audit</span><span>Linux</span><span>Bash</span><span>Python</span><span>Réseaux</span><span>LAPS</span><span>Defender</span>
+        </div>
+      </div>
 
       <!-- PROJETS -->
       <section class="section" id="projects">
@@ -202,10 +218,72 @@
         </div>
       </section>
 
+      <!-- IMPACT -->
+      <section class="section" id="impact">
+        <div class="section-head reveal">
+          <p class="section-index">02 / Impact</p>
+          <h2>Du script au parc</h2>
+        </div>
+
+        <div class="netmap reveal spotlight">
+          <div class="netmap-head">
+            <div>
+              <p class="card-kicker">Déploiement · Dalkia DR Grand Est</p>
+              <h3>Un script, tous les postes durcis</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="net-replay">↻ Rejouer</button>
+          </div>
+          <svg id="netmap" class="netmap-svg" viewBox="0 0 1000 440" role="img" aria-label="Schéma : le script CIS part du poste d'administration, passe par le réseau et durcit chaque poste de travail"></svg>
+          <div class="netmap-foot mono">
+            <span><i class="lg lg-pending"></i>non durci</span>
+            <span><i class="lg lg-ok"></i>conforme CIS</span>
+            <span class="net-count"><strong id="net-count">0</strong> / 8 postes</span>
+            <span class="net-note">schéma illustratif</span>
+          </div>
+        </div>
+
+        <div class="compare reveal spotlight">
+          <div class="compare-side">
+            <p class="card-kicker">Avant / après</p>
+            <h3>Ce que le script change sur un poste</h3>
+            <div class="switch" role="group" aria-label="Choisir l'état du poste">
+              <button type="button" class="switch-btn active" data-state="before">Poste standard</button>
+              <button type="button" class="switch-btn" data-state="after">Après script CIS</button>
+              <span class="switch-thumb"></span>
+            </div>
+            <div class="gauge">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                <circle class="gauge-fill" id="gauge-fill" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="gauge-label">
+                <strong id="gauge-num">0</strong><span>/ 12</span>
+                <small>contrôles appliqués</small>
+              </div>
+            </div>
+            <p class="private-note mono">// comparatif illustratif, basé sur les règles du script</p>
+          </div>
+          <ul class="compare-list" id="compare-list">
+            <li>Historique de 24 mots de passe</li>
+            <li>Complexité des mots de passe exigée</li>
+            <li>Verrouillage après échecs de connexion</li>
+            <li>Compte Administrateur intégré renommé et désactivé</li>
+            <li>Compte Invité désactivé</li>
+            <li>Comptes Microsoft personnels bloqués</li>
+            <li>Dernier utilisateur masqué à la connexion</li>
+            <li>Pare-feu actif sur les 3 profils</li>
+            <li>Règles ASR Microsoft Defender actives</li>
+            <li>Audit et journaux de sécurité activés</li>
+            <li>Politiques BitLocker appliquées</li>
+            <li>Services inutiles désactivés</li>
+          </ul>
+        </div>
+      </section>
+
       <!-- EXPERIENCE -->
       <section class="section" id="experience">
         <div class="section-head reveal">
-          <p class="section-index">02 / Expérience</p>
+          <p class="section-index">03 / Expérience</p>
           <h2>Sur le terrain</h2>
         </div>
 
@@ -256,7 +334,7 @@
       <!-- COMPETENCES -->
       <section class="section" id="skills">
         <div class="section-head reveal">
-          <p class="section-index">03 / Compétences</p>
+          <p class="section-index">04 / Compétences</p>
           <h2>Ma boîte à outils</h2>
         </div>
 
@@ -304,7 +382,7 @@
       <!-- FORMATION -->
       <section class="section" id="education">
         <div class="section-head reveal">
-          <p class="section-index">04 / Formation</p>
+          <p class="section-index">05 / Formation</p>
           <h2>Parcours &amp; certifications</h2>
         </div>
 
@@ -334,10 +412,42 @@
         </div>
       </section>
 
+      <!-- TERMINAL INTERACTIF -->
+      <section class="section" id="shell">
+        <div class="section-head reveal">
+          <p class="section-index">06 / Terminal</p>
+          <h2>À vous de taper</h2>
+        </div>
+        <div class="terminal shell reveal">
+          <div class="terminal-bar">
+            <span class="tb-dot red"></span><span class="tb-dot yellow"></span><span class="tb-dot green"></span>
+            <span class="terminal-title">visiteur@kevin-perstner : ~</span>
+          </div>
+          <div class="shell-body" id="shell-body">
+            <canvas class="matrix" id="matrix" aria-hidden="true"></canvas>
+            <div id="shell-out" class="shell-out" aria-live="polite"></div>
+            <form id="shell-form" class="shell-line" autocomplete="off">
+              <label for="shell-input" class="shell-prompt">visiteur@portfolio:~$</label>
+              <input id="shell-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Commande">
+            </form>
+          </div>
+        </div>
+        <div class="shell-hints reveal">
+          <span class="mono">essaie :</span>
+          <button type="button" data-cmd="help">help</button>
+          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="cis">cis</button>
+          <button type="button" data-cmd="projets">projets</button>
+          <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="matrix">matrix</button>
+          <button type="button" data-cmd="sudo rm -rf /">sudo rm -rf /</button>
+        </div>
+      </section>
+
       <!-- CONTACT -->
       <section class="section contact" id="contact">
         <div class="contact-card reveal">
-          <p class="section-index">05 / Contact</p>
+          <p class="section-index">07 / Contact</p>
           <h2>Vous cherchez un stagiaire<br><span class="accent">en cybersécurité ?</span></h2>
           <p class="contact-text">
             Je recherche un <strong>stage conventionné de 4 mois consécutifs (avril → juillet 2027)</strong>,
