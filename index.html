@@ -7,38 +7,67 @@
     <meta name="theme-color" content="#06080c">
     <meta property="og:title" content="Kévin Perstner | Cybersécurité & Systèmes">
     <meta property="og:description" content="Étudiant Epitech Nancy orienté cybersécurité. Stage 4 mois dispo avril–juillet 2027, alternance 2027/2028.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kevinperstner16-ui.github.io/portofolio-kevin/">
+    <meta property="og:image" content="https://kevinperstner16-ui.github.io/portofolio-kevin/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="Kévin Perstner">
+    <link rel="canonical" href="https://kevinperstner16-ui.github.io/portofolio-kevin/">
+    <link rel="alternate" hreflang="fr" href="https://kevinperstner16-ui.github.io/portofolio-kevin/?lang=fr">
+    <link rel="alternate" hreflang="en" href="https://kevinperstner16-ui.github.io/portofolio-kevin/?lang=en">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kévin Perstner",
+        "jobTitle": "Étudiant en informatique, orienté cybersécurité",
+        "url": "https://kevinperstner16-ui.github.io/portofolio-kevin/",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Epitech Nancy" },
+        "knowsAbout": ["Cybersécurité", "CIS Benchmark", "Durcissement Windows 11", "PowerShell", "Linux", "Bash", "Python"],
+        "sameAs": ["https://github.com/kevinperstner16-ui", "https://www.linkedin.com/in/k%C3%A9vin-perstner-67aa863b9"]
+      }
+    </script>
     <title>Kévin Perstner | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="script.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2306080c'/><text x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%2335f2a4'>&gt;_</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2306080c'/><text x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ff4d6d'>&gt;_</text></svg>">
   </head>
   <body>
     <div id="boot" class="boot" aria-hidden="true">
       <div class="boot-inner">
         <pre id="boot-log" class="boot-log"></pre>
         <div class="boot-bar"><i id="boot-fill"></i></div>
-        <p class="boot-skip">clic ou touche pour passer</p>
+        <p data-i18n="boot.skip" class="boot-skip">clic ou touche pour passer</p>
       </div>
     </div>
     <div class="scroll-progress" aria-hidden="true"><i id="scroll-fill"></i></div>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="cursor-glow" aria-hidden="true"></div>
 
+    <a class="skip-link" href="#projects" data-i18n="aria.skip">Aller au contenu</a>
+
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Retour en haut">
+      <a class="brand" href="#top" aria-label="Retour en haut" data-i18n-aria="aria.top">
         <span class="brand-prompt">kevin@perstner</span><span class="brand-path">:~$</span><span class="brand-caret"></span>
       </a>
       <nav class="site-nav" id="site-nav">
-        <a href="#projects">Projets</a>
+        <a data-i18n="nav.projects" href="#projects">Projets</a>
         <a href="#impact">Impact</a>
-        <a href="#experience">Expérience</a>
-        <a href="#skills">Compétences</a>
+        <a data-i18n="nav.exp" href="#experience">Expérience</a>
+        <a data-i18n="nav.skills" href="#skills">Compétences</a>
         <a href="#shell">Terminal</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English">
+        <span data-l="fr">FR</span><span data-l="en">EN</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu" data-i18n-aria="aria.menu">
         <span></span><span></span>
       </button>
     </header>
@@ -47,7 +76,7 @@
       <!-- HERO -->
       <section class="hero">
         <div class="hero-copy">
-          <p class="status-pill"><span class="dot"></span>Disponible · Stage avril → juillet 2027</p>
+          <p data-i18n="hero.status" class="status-pill"><span class="dot"></span>Disponible · Stage avril → juillet 2027</p>
           <h1>
             Kévin<br><span class="glitch" data-text="Perstner">Perstner</span>
           </h1>
@@ -55,15 +84,15 @@
             <span class="mono accent">&gt;</span>
             <span id="typed-role">Étudiant Epitech · Cybersécurité</span><span class="type-caret"></span>
           </p>
-          <p class="hero-text">
+          <p data-i18n="hero.text" class="hero-text">
             Étudiant en 2<sup>e</sup> année du Bachelor Informatique à <strong>Epitech Nancy</strong>,
             je me spécialise en <strong>cybersécurité</strong>. Mon script de durcissement
             Windows 11 selon le <strong>CIS Benchmark</strong> est déployé chez
             <strong>Dalkia (Groupe EDF), Direction Régionale Grand Est</strong>.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary magnetic" href="#projects">Voir mes projets <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost magnetic" href="#contact">Me contacter</a>
+            <a data-i18n="hero.cta1" class="btn btn-primary magnetic" href="#projects">Voir mes projets <span aria-hidden="true">→</span></a>
+            <a data-i18n="hero.cta2" class="btn btn-ghost magnetic" href="#contact">Me contacter</a>
             <a class="btn btn-icon magnetic" href="https://github.com/kevinperstner16-ui" target="_blank" rel="noreferrer" aria-label="GitHub">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
             </a>
@@ -85,14 +114,14 @@
 
       <!-- STATS -->
       <section class="stats reveal" aria-label="Chiffres clés">
-        <div class="stat"><strong data-count="96">0</strong><span>fonctions PowerShell<br>de durcissement</span></div>
-        <div class="stat"><strong data-count="16">0</strong><span>domaines CIS<br>couverts</span></div>
-        <div class="stat"><strong data-count="1368">0</strong><span>lignes de script<br>documentées</span></div>
-        <div class="stat stat-highlight"><strong>EDF</strong><span>déployé chez Dalkia<br>DR Grand Est</span></div>
+        <div class="stat"><strong data-count="96">0</strong><span data-i18n="stat.1">fonctions PowerShell<br>de durcissement</span></div>
+        <div class="stat"><strong data-count="16">0</strong><span data-i18n="stat.2">domaines CIS<br>couverts</span></div>
+        <div class="stat"><strong data-count="1368">0</strong><span data-i18n="stat.3">lignes de script<br>documentées</span></div>
+        <div class="stat stat-highlight"><strong>EDF</strong><span data-i18n="stat.4">déployé chez Dalkia<br>DR Grand Est</span></div>
       </section>
 
       <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
+        <div data-i18n="marquee" class="marquee-track">
           <span>CIS Benchmark</span><span>PowerShell</span><span>Windows 11</span><span>Durcissement</span><span>Pare-feu</span><span>BitLocker</span><span>Règles ASR</span><span>Audit</span><span>Linux</span><span>Bash</span><span>Python</span><span>Réseaux</span><span>LAPS</span><span>Defender</span>
           <span>CIS Benchmark</span><span>PowerShell</span><span>Windows 11</span><span>Durcissement</span><span>Pare-feu</span><span>BitLocker</span><span>Règles ASR</span><span>Audit</span><span>Linux</span><span>Bash</span><span>Python</span><span>Réseaux</span><span>LAPS</span><span>Defender</span>
         </div>
@@ -101,28 +130,28 @@
       <!-- PROJETS -->
       <section class="section" id="projects">
         <div class="section-head reveal">
-          <p class="section-index">01 / Projets</p>
-          <h2>Ce que j'ai construit</h2>
+          <p data-i18n="idx.1" class="section-index">01 / Projets</p>
+          <h2 data-i18n="h2.projects">Ce que j'ai construit</h2>
         </div>
 
         <!-- Projet phare -->
         <article class="featured reveal spotlight">
           <div class="featured-badges">
-            <span class="badge badge-live"><span class="dot"></span>Déployé en entreprise</span>
-            <span class="badge">Dalkia · Groupe EDF</span>
-            <span class="badge">Direction Régionale Grand Est</span>
+            <span data-i18n="feat.b1" class="badge badge-live"><span class="dot"></span>Déployé en entreprise</span>
+            <span data-i18n="feat.b2" class="badge">Dalkia · Groupe EDF</span>
+            <span data-i18n="feat.b3" class="badge">Direction Régionale Grand Est</span>
           </div>
           <div class="featured-grid">
             <div class="featured-copy">
-              <p class="card-kicker">Projet phare · Cybersécurité</p>
-              <h3>Durcissement Windows 11<br><span class="accent">CIS Benchmark</span></h3>
-              <p>
+              <p data-i18n="feat.kicker" class="card-kicker">Projet phare · Cybersécurité</p>
+              <h3 data-i18n="feat.h3">Durcissement Windows 11<br><span class="accent">CIS Benchmark</span></h3>
+              <p data-i18n="feat.p">
                 Script PowerShell qui applique automatiquement les recommandations du
                 <strong>CIS Benchmark Windows 11</strong> pour sécuriser un poste de travail.
                 Réalisé pendant mon stage au service cybersécurité de Dalkia (Groupe EDF),
                 il a été <strong>déployé sur les postes de la Direction Régionale Grand Est</strong>.
               </p>
-              <ul class="check-list">
+              <ul data-i18n="feat.list" class="check-list">
                 <li>Vérifie les droits administrateur avant toute action, applique chaque règle et affiche une trace <code>OK</code> pour chacune</li>
                 <li>Livré avec une <strong>procédure d'installation</strong>, une <strong>procédure de rollback</strong> et un <strong>rapport de test</strong></li>
                 <li>Pensé pour être exploité par une équipe : commenté, modulaire (96 fonctions), réversible</li>
@@ -130,27 +159,27 @@
               <div class="tag-row">
                 <span>PowerShell</span><span>CIS Benchmark</span><span>Windows 11</span><span>GPO / Registre</span><span>secedit</span><span>auditpol</span>
               </div>
-              <p class="private-note mono">// dépôt privé, code présenté sur demande</p>
+              <p data-i18n="feat.note" class="private-note mono">// dépôt privé, code présenté sur demande</p>
             </div>
             <div class="domains">
               <p class="domains-title mono">$ Get-HardeningScope</p>
               <ul class="domain-list">
-                <li>Politique de mots de passe</li>
-                <li>Verrouillage des comptes</li>
-                <li>Comptes intégrés (Admin / Invité)</li>
-                <li>LAPS</li>
-                <li>Authentification &amp; accès réseau</li>
-                <li>Pare-feu : profil domaine</li>
-                <li>Pare-feu : profil privé</li>
-                <li>Pare-feu : profil public</li>
-                <li>Audit &amp; journaux</li>
-                <li>Microsoft Defender</li>
-                <li>Règles ASR</li>
-                <li>Windows Update</li>
-                <li>Services à désactiver</li>
-                <li>BitLocker</li>
-                <li>Microsoft Edge</li>
-                <li>UAC &amp; SMB</li>
+                <li data-i18n="dom.1">Politique de mots de passe</li>
+                <li data-i18n="dom.2">Verrouillage des comptes</li>
+                <li data-i18n="dom.3">Comptes intégrés (Admin / Invité)</li>
+                <li data-i18n="dom.4">LAPS</li>
+                <li data-i18n="dom.5">Authentification &amp; accès réseau</li>
+                <li data-i18n="dom.6">Pare-feu : profil domaine</li>
+                <li data-i18n="dom.7">Pare-feu : profil privé</li>
+                <li data-i18n="dom.8">Pare-feu : profil public</li>
+                <li data-i18n="dom.9">Audit &amp; journaux</li>
+                <li data-i18n="dom.10">Microsoft Defender</li>
+                <li data-i18n="dom.11">Règles ASR</li>
+                <li data-i18n="dom.12">Windows Update</li>
+                <li data-i18n="dom.13">Services à désactiver</li>
+                <li data-i18n="dom.14">BitLocker</li>
+                <li data-i18n="dom.15">Microsoft Edge</li>
+                <li data-i18n="dom.16">UAC &amp; SMB</li>
               </ul>
             </div>
           </div>
@@ -160,10 +189,10 @@
           <article class="project-card reveal spotlight">
             <div class="project-top">
               <span class="project-icon mono">PS</span>
-              <span class="card-kicker">Systèmes · Automatisation</span>
+              <span data-i18n="p1.k" class="card-kicker">Systèmes · Automatisation</span>
             </div>
-            <h3>Optimisation PC Windows</h3>
-            <p>
+            <h3 data-i18n="p1.h">Optimisation PC Windows</h3>
+            <p data-i18n="p1.p">
               Kit USB pour optimiser un PC Windows 10/11 neuf : détection du matériel et
               installation des pilotes (NVIDIA / AMD / Intel), debloat, réglages performance.
               Point de restauration et sauvegarde de chaque valeur modifiée, avec un script
@@ -178,14 +207,14 @@
               <span class="card-kicker">Web · Full-stack</span>
             </div>
             <h3>E&amp;K Immobilier</h3>
-            <p>
+            <p data-i18n="p2.p">
               Site d'agence immobilière : catalogue de biens, disponibilité en temps réel,
               pages détaillées avec formulaire de demande, espace d'administration et
               authentification.
             </p>
             <div class="tag-row"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>PostgreSQL</span></div>
             <div class="project-links">
-              <a href="https://kevinperstner16-ui.github.io/E-Kimmobilier/" target="_blank" rel="noreferrer">Voir le site ↗</a>
+              <a data-i18n="p2.link" href="https://kevinperstner16-ui.github.io/E-Kimmobilier/" target="_blank" rel="noreferrer">Voir le site ↗</a>
               <a href="https://github.com/kevinperstner16-ui/E-Kimmobilier" target="_blank" rel="noreferrer">Code ↗</a>
             </div>
           </article>
@@ -193,10 +222,10 @@
           <article class="project-card reveal spotlight">
             <div class="project-top">
               <span class="project-icon mono">LUA</span>
-              <span class="card-kicker">Scripting · Jeu multijoueur</span>
+              <span data-i18n="p3.k" class="card-kicker">Scripting · Jeu multijoueur</span>
             </div>
-            <h3>Scripts FiveM</h3>
-            <p>
+            <h3 data-i18n="p3.h">Scripts FiveM</h3>
+            <p data-i18n="p3.p">
               Création et adaptation de scripts Lua / JavaScript pour serveurs multijoueurs FiveM :
               logique métier, personnalisation de fonctionnalités et expérience joueur.
             </p>
@@ -206,10 +235,10 @@
           <article class="project-card reveal spotlight">
             <div class="project-top">
               <span class="project-icon mono">EPI</span>
-              <span class="card-kicker">Epitech · Pédagogie par projets</span>
+              <span data-i18n="p4.k" class="card-kicker">Epitech · Pédagogie par projets</span>
             </div>
-            <h3>Projets Epitech</h3>
-            <p>
+            <h3 data-i18n="p4.h">Projets Epitech</h3>
+            <p data-i18n="p4.p">
               Algorithmique, développement web et API, bases de données SQL / MySQL,
               programmation orientée objet, environnements Linux et Bash.
             </p>
@@ -222,33 +251,33 @@
       <section class="section" id="impact">
         <div class="section-head reveal">
           <p class="section-index">02 / Impact</p>
-          <h2>Du script au parc</h2>
+          <h2 data-i18n="h2.impact">Du script au parc</h2>
         </div>
 
         <div class="netmap reveal spotlight">
           <div class="netmap-head">
             <div>
-              <p class="card-kicker">Déploiement · Dalkia DR Grand Est</p>
-              <h3>Un script, tous les postes durcis</h3>
+              <p data-i18n="net.k" class="card-kicker">Déploiement · Dalkia DR Grand Est</p>
+              <h3 data-i18n="net.h">Un script, tous les postes durcis</h3>
             </div>
-            <button class="btn btn-ghost btn-sm" type="button" id="net-replay">↻ Rejouer</button>
+            <button data-i18n="net.replay" class="btn btn-ghost btn-sm" type="button" id="net-replay">↻ Rejouer</button>
           </div>
           <svg id="netmap" class="netmap-svg" viewBox="0 0 1000 440" role="img" aria-label="Schéma : le script CIS part du poste d'administration, passe par le réseau et durcit chaque poste de travail"></svg>
           <div class="netmap-foot mono">
-            <span><i class="lg lg-pending"></i>non durci</span>
-            <span><i class="lg lg-ok"></i>conforme CIS</span>
-            <span class="net-count"><strong id="net-count">0</strong> / 8 postes</span>
-            <span class="net-note">schéma illustratif</span>
+            <span data-i18n="net.pending"><i class="lg lg-pending"></i>non durci</span>
+            <span data-i18n="net.ok"><i class="lg lg-ok"></i>conforme CIS</span>
+            <span class="net-count"><strong id="net-count">0</strong> / 8 <span data-i18n="net.unit">postes</span></span>
+            <span data-i18n="net.note" class="net-note">schéma illustratif</span>
           </div>
         </div>
 
         <div class="compare reveal spotlight">
           <div class="compare-side">
-            <p class="card-kicker">Avant / après</p>
-            <h3>Ce que le script change sur un poste</h3>
+            <p data-i18n="cmp.k" class="card-kicker">Avant / après</p>
+            <h3 data-i18n="cmp.h">Ce que le script change sur un poste</h3>
             <div class="switch" role="group" aria-label="Choisir l'état du poste">
-              <button type="button" class="switch-btn active" data-state="before">Poste standard</button>
-              <button type="button" class="switch-btn" data-state="after">Après script CIS</button>
+              <button data-i18n="cmp.before" type="button" class="switch-btn active" data-state="before">Poste standard</button>
+              <button data-i18n="cmp.after" type="button" class="switch-btn" data-state="after">Après script CIS</button>
               <span class="switch-thumb"></span>
             </div>
             <div class="gauge">
@@ -258,24 +287,24 @@
               </svg>
               <div class="gauge-label">
                 <strong id="gauge-num">0</strong><span>/ 12</span>
-                <small>contrôles appliqués</small>
+                <small data-i18n="cmp.small">contrôles appliqués</small>
               </div>
             </div>
-            <p class="private-note mono">// comparatif illustratif, basé sur les règles du script</p>
+            <p data-i18n="cmp.note" class="private-note mono">// comparatif illustratif, basé sur les règles du script</p>
           </div>
           <ul class="compare-list" id="compare-list">
-            <li>Historique de 24 mots de passe</li>
-            <li>Complexité des mots de passe exigée</li>
-            <li>Verrouillage après échecs de connexion</li>
-            <li>Compte Administrateur intégré renommé et désactivé</li>
-            <li>Compte Invité désactivé</li>
-            <li>Comptes Microsoft personnels bloqués</li>
-            <li>Dernier utilisateur masqué à la connexion</li>
-            <li>Pare-feu actif sur les 3 profils</li>
-            <li>Règles ASR Microsoft Defender actives</li>
-            <li>Audit et journaux de sécurité activés</li>
-            <li>Politiques BitLocker appliquées</li>
-            <li>Services inutiles désactivés</li>
+            <li data-i18n="cmpl.1">Historique de 24 mots de passe</li>
+            <li data-i18n="cmpl.2">Complexité des mots de passe exigée</li>
+            <li data-i18n="cmpl.3">Verrouillage après échecs de connexion</li>
+            <li data-i18n="cmpl.4">Compte Administrateur intégré renommé et désactivé</li>
+            <li data-i18n="cmpl.5">Compte Invité désactivé</li>
+            <li data-i18n="cmpl.6">Comptes Microsoft personnels bloqués</li>
+            <li data-i18n="cmpl.7">Dernier utilisateur masqué à la connexion</li>
+            <li data-i18n="cmpl.8">Pare-feu actif sur les 3 profils</li>
+            <li data-i18n="cmpl.9">Règles ASR Microsoft Defender actives</li>
+            <li data-i18n="cmpl.10">Audit et journaux de sécurité activés</li>
+            <li data-i18n="cmpl.11">Politiques BitLocker appliquées</li>
+            <li data-i18n="cmpl.12">Services inutiles désactivés</li>
           </ul>
         </div>
       </section>
@@ -283,20 +312,20 @@
       <!-- EXPERIENCE -->
       <section class="section" id="experience">
         <div class="section-head reveal">
-          <p class="section-index">03 / Expérience</p>
-          <h2>Sur le terrain</h2>
+          <p data-i18n="idx.3" class="section-index">03 / Expérience</p>
+          <h2 data-i18n="h2.exp">Sur le terrain</h2>
         </div>
 
         <ol class="timeline">
           <li class="tl-item tl-major reveal">
-            <div class="tl-date mono">Juin 2026</div>
+            <div data-i18n="exp.d1" class="tl-date mono">Juin 2026</div>
             <div class="tl-card spotlight">
               <div class="tl-head">
-                <h3>Dalkia · Groupe EDF</h3>
-                <span class="badge badge-live"><span class="dot"></span>Cybersécurité</span>
+                <h3 data-i18n="exp.h1">Dalkia · Groupe EDF</h3>
+                <span data-i18n="exp.b1" class="badge badge-live"><span class="dot"></span>Cybersécurité</span>
               </div>
-              <p class="meta">Stagiaire, service cybersécurité · Nancy, Direction Régionale Grand Est</p>
-              <ul class="check-list">
+              <p data-i18n="exp.m1" class="meta">Stagiaire, service cybersécurité · Nancy, Direction Régionale Grand Est</p>
+              <ul data-i18n="exp.l1" class="check-list">
                 <li>Contribution à des <strong>audits et contrôles de sécurité</strong></li>
                 <li>Durcissement et conformité de postes <strong>Windows 11 selon le CIS Benchmark</strong> : script déployé sur la DR Grand Est</li>
                 <li>Documentation technique et <strong>schémas réseau</strong></li>
@@ -308,24 +337,24 @@
             <div class="tl-date mono">2024 – 2026</div>
             <div class="tl-card spotlight">
               <h3>Archi Tech Lighting</h3>
-              <p class="meta">Gestionnaire de commandes (job étudiant) · Bertrange / Dudelange, Luxembourg</p>
-              <p>Préparation et expédition des commandes, inventaires, suivi des stocks et organisation logistique.</p>
+              <p data-i18n="exp.m2" class="meta">Gestionnaire de commandes (job étudiant) · Bertrange / Dudelange, Luxembourg</p>
+              <p data-i18n="exp.p2">Préparation et expédition des commandes, inventaires, suivi des stocks et organisation logistique.</p>
             </div>
           </li>
           <li class="tl-item reveal">
             <div class="tl-date mono">2024 &amp; 2025</div>
             <div class="tl-card spotlight">
               <h3>SNHBM</h3>
-              <p class="meta">Assistant administratif, département RH (job étudiant) · Luxembourg</p>
-              <p>Gestion documentaire RH, classement, suivi administratif et communication avec les interlocuteurs.</p>
+              <p data-i18n="exp.m3" class="meta">Assistant administratif, département RH (job étudiant) · Luxembourg</p>
+              <p data-i18n="exp.p3">Gestion documentaire RH, classement, suivi administratif et communication avec les interlocuteurs.</p>
             </div>
           </li>
           <li class="tl-item reveal">
-            <div class="tl-date mono">Fév. 2022</div>
+            <div data-i18n="exp.d4" class="tl-date mono">Fév. 2022</div>
             <div class="tl-card spotlight">
               <h3>Eltech</h3>
-              <p class="meta">Stage d'observation · Sarreguemines</p>
-              <p>Première immersion professionnelle dans le secteur électrique.</p>
+              <p data-i18n="exp.m4" class="meta">Stage d'observation · Sarreguemines</p>
+              <p data-i18n="exp.p4">Première immersion professionnelle dans le secteur électrique.</p>
             </div>
           </li>
         </ol>
@@ -334,46 +363,46 @@
       <!-- COMPETENCES -->
       <section class="section" id="skills">
         <div class="section-head reveal">
-          <p class="section-index">04 / Compétences</p>
-          <h2>Ma boîte à outils</h2>
+          <p data-i18n="idx.4" class="section-index">04 / Compétences</p>
+          <h2 data-i18n="h2.skills">Ma boîte à outils</h2>
         </div>
 
         <div class="skills-grid">
           <article class="skill-card reveal spotlight">
-            <h3><span class="mono accent">#</span> Cybersécurité &amp; systèmes</h3>
-            <ul class="chip-list">
+            <h3 data-i18n="sk.h1"><span class="mono accent">#</span> Cybersécurité &amp; systèmes</h3>
+            <ul data-i18n="sk.c1" class="chip-list">
               <li>Durcissement CIS</li><li>Windows 11</li><li>Linux</li><li>Bash</li><li>PowerShell</li>
               <li>Administration systèmes &amp; réseaux</li><li>Audit de sécurité</li>
             </ul>
           </article>
           <article class="skill-card reveal spotlight">
-            <h3><span class="mono accent">#</span> Développement</h3>
+            <h3 data-i18n="sk.h2"><span class="mono accent">#</span> Développement</h3>
             <ul class="chip-list">
               <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML / CSS</li><li>PHP</li>
               <li>SQL / MySQL</li><li>API</li><li>Lua</li>
             </ul>
           </article>
           <article class="skill-card reveal spotlight">
-            <h3><span class="mono accent">#</span> Documentation &amp; méthode</h3>
-            <ul class="chip-list">
+            <h3 data-i18n="sk.h3"><span class="mono accent">#</span> Documentation &amp; méthode</h3>
+            <ul data-i18n="sk.c3" class="chip-list">
               <li>Documentation technique</li><li>Schémas réseau</li><li>Procédures &amp; rollback</li>
               <li>Analyse de problèmes</li><li>Microsoft 365</li>
             </ul>
           </article>
           <article class="skill-card reveal spotlight">
-            <h3><span class="mono accent">#</span> Langues</h3>
+            <h3 data-i18n="sk.h4"><span class="mono accent">#</span> Langues</h3>
             <div class="lang">
-              <div class="lang-row"><span>Français</span><span class="mono">natif</span></div>
+              <div data-i18n="sk.l1" class="lang-row"><span>Français</span><span class="mono">natif</span></div>
               <div class="bar"><i style="--w:100%"></i></div>
-              <div class="lang-row"><span>Anglais</span><span class="mono">B1</span></div>
+              <div data-i18n="sk.l2" class="lang-row"><span>Anglais</span><span class="mono">B1</span></div>
               <div class="bar"><i style="--w:60%"></i></div>
-              <div class="lang-row"><span>Allemand</span><span class="mono">A2</span></div>
+              <div data-i18n="sk.l3" class="lang-row"><span>Allemand</span><span class="mono">A2</span></div>
               <div class="bar"><i style="--w:35%"></i></div>
             </div>
           </article>
         </div>
 
-        <div class="qualities reveal">
+        <div data-i18n="sk.q" class="qualities reveal">
           <span>Autonomie</span><span>Adaptabilité</span><span>Esprit d'équipe</span>
           <span>Curiosité</span><span>Analyse</span><span>Communication</span>
         </div>
@@ -382,27 +411,27 @@
       <!-- FORMATION -->
       <section class="section" id="education">
         <div class="section-head reveal">
-          <p class="section-index">05 / Formation</p>
-          <h2>Parcours &amp; certifications</h2>
+          <p data-i18n="idx.5" class="section-index">05 / Formation</p>
+          <h2 data-i18n="h2.edu">Parcours &amp; certifications</h2>
         </div>
 
         <div class="edu-grid">
           <article class="edu-card reveal spotlight">
             <p class="tl-date mono">2025 – 2028</p>
             <h3>Epitech Nancy</h3>
-            <p class="meta">Bachelor Informatique · 2<sup>e</sup> année</p>
-            <p>Programmation &amp; algorithmique, bases de données &amp; API, administration systèmes &amp; réseaux, développement web, cybersécurité, data &amp; IA.</p>
+            <p data-i18n="edu.m1" class="meta">Bachelor Informatique · 2<sup>e</sup> année</p>
+            <p data-i18n="edu.p1">Programmation &amp; algorithmique, bases de données &amp; API, administration systèmes &amp; réseaux, développement web, cybersécurité, data &amp; IA.</p>
           </article>
           <article class="edu-card reveal spotlight">
             <p class="tl-date mono">2025</p>
             <h3>Lycée Charles Jully</h3>
-            <p class="meta">Baccalauréat STI2D, spécialité SIN · Mention Assez bien</p>
-            <p>Systèmes d'information et numérique, Saint-Avold.</p>
+            <p data-i18n="edu.m2" class="meta">Baccalauréat STI2D, spécialité SIN · Mention Assez bien</p>
+            <p data-i18n="edu.p2">Systèmes d'information et numérique, Saint-Avold.</p>
           </article>
           <article class="edu-card reveal spotlight">
             <p class="tl-date mono">Certifications</p>
-            <h3>Hors informatique</h3>
-            <ul class="cert-list">
+            <h3 data-i18n="edu.h3">Hors informatique</h3>
+            <ul data-i18n="edu.certs" class="cert-list">
               <li>BIA, Brevet d'Initiation Aéronautique</li>
               <li>BIMER, Brevet d'Initiation à la Mer</li>
               <li>Brevet de pilote de drone</li>
@@ -416,7 +445,7 @@
       <section class="section" id="shell">
         <div class="section-head reveal">
           <p class="section-index">06 / Terminal</p>
-          <h2>À vous de taper</h2>
+          <h2 data-i18n="h2.shell">À vous de taper</h2>
         </div>
         <div class="terminal shell reveal">
           <div class="terminal-bar">
@@ -433,11 +462,11 @@
           </div>
         </div>
         <div class="shell-hints reveal">
-          <span class="mono">essaie :</span>
+          <span data-i18n="sh.try" class="mono">essaie :</span>
           <button type="button" data-cmd="help">help</button>
           <button type="button" data-cmd="whoami">whoami</button>
           <button type="button" data-cmd="cis">cis</button>
-          <button type="button" data-cmd="projets">projets</button>
+          <button data-i18n="sh.projets" type="button" data-cmd="projets">projets</button>
           <button type="button" data-cmd="contact">contact</button>
           <button type="button" data-cmd="matrix">matrix</button>
           <button type="button" data-cmd="sudo rm -rf /">sudo rm -rf /</button>
@@ -448,19 +477,19 @@
       <section class="section contact" id="contact">
         <div class="contact-card reveal">
           <p class="section-index">07 / Contact</p>
-          <h2>Vous cherchez un stagiaire<br><span class="accent">en cybersécurité ?</span></h2>
-          <p class="contact-text">
+          <h2 data-i18n="h2.contact">Vous cherchez un stagiaire<br><span class="accent">en cybersécurité ?</span></h2>
+          <p data-i18n="ct.p" class="contact-text">
             Je recherche un <strong>stage conventionné de 4 mois consécutifs (avril → juillet 2027)</strong>,
             puis une <strong>alternance en 3<sup>e</sup> année (2027/2028)</strong>, idéalement au sein
             d'une équipe IT / cybersécurité au Luxembourg ou dans le Grand Est.
           </p>
           <div class="contact-actions">
             <a class="btn btn-primary magnetic" href="mailto:kevin.perstner16@gmail.com">kevin.perstner16@gmail.com</a>
-            <button class="btn btn-ghost magnetic" type="button" id="copy-email" data-email="kevin.perstner16@gmail.com">Copier l'email</button>
+            <button data-i18n="ct.copy" class="btn btn-ghost magnetic" type="button" id="copy-email" data-email="kevin.perstner16@gmail.com">Copier l'email</button>
           </div>
           <ul class="contact-meta mono">
             <li><span>loc</span> Nancy · Luxembourg</li>
-            <li><span>permis</span> B + véhicule</li>
+            <li data-i18n="ct.permis"><span>permis</span> B + véhicule</li>
             <li><a href="https://www.linkedin.com/in/k%C3%A9vin-perstner-67aa863b9" target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
             <li><a href="https://github.com/kevinperstner16-ui" target="_blank" rel="noreferrer">GitHub ↗</a></li>
           </ul>
@@ -470,9 +499,10 @@
 
     <footer class="site-footer mono">
       <span>© <span id="current-year"></span> Kévin Perstner</span>
-      <span>Fait à la main · HTML / CSS / JS</span>
+      <span data-i18n="ft.made">Fait à la main · HTML / CSS / JS</span>
     </footer>
 
+    <a class="to-top" id="to-top" href="#top" aria-label="Retour en haut" data-i18n-aria="aria.top">↑</a>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="script.js"></script>
   </body>
