@@ -87,7 +87,6 @@ export const projects: Project[] = [
     id: "ek",
     icon: "TS",
     hue: 160,
-    image: "projets/ek.webp",
     kicker: { fr: "Web · Full-stack", en: "Web · Full-stack" },
     title: { fr: "E&K Immobilier", en: "E&K Real Estate" },
     summary: {
@@ -133,11 +132,11 @@ export const projects: Project[] = [
       en: "Algorithms, web development and APIs, databases, object-oriented programming, Linux and Bash.",
     },
     details: [
-      { fr: "Algorithmique et programmation **C / C++**", en: "Algorithms and **C / C++** programming" },
+      { fr: "**Algorithmique** et résolution de problèmes", en: "**Algorithms** and problem solving" },
       { fr: "Développement web et **API**, bases de données **SQL / MySQL**", en: "Web development and **APIs**, **SQL / MySQL** databases" },
       { fr: "Programmation orientée objet, environnements **Linux et Bash**", en: "Object-oriented programming, **Linux and Bash** environments" },
     ],
-    tags: ["C / C++", "Python", "SQL", "Linux", "Bash"],
+    tags: ["Python", "SQL", "Linux", "Bash"],
   },
 ];
 
