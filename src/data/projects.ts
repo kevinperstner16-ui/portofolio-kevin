@@ -63,6 +63,7 @@ export const projects: Project[] = [
     id: "optim",
     icon: "PS",
     hue: 205,
+    image: "projets/optim.webp",
     kicker: { fr: "Systèmes · Automatisation", en: "Systems · Automation" },
     title: { fr: "Optimisation PC Windows", en: "Windows PC optimisation" },
     summary: {
@@ -86,6 +87,7 @@ export const projects: Project[] = [
     id: "ek",
     icon: "TS",
     hue: 160,
+    image: "projets/ek.webp",
     kicker: { fr: "Web · Full-stack", en: "Web · Full-stack" },
     title: { fr: "E&K Immobilier", en: "E&K Real Estate" },
     summary: {

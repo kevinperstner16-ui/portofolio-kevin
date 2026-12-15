@@ -12,7 +12,7 @@ export function ProjectCover({ project, className, big = false }: { project: Pro
     <motion.div layoutId={`cover-${project.id}`} className={cn("relative overflow-hidden rounded-xl", className)}>
       <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
         {project.image ? (
-          <img src={`${import.meta.env.BASE_URL}${project.image}`} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          <img src={`${import.meta.env.BASE_URL}${project.image}`} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
         ) : (
           <div
             className="h-full w-full"

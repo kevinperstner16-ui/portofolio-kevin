@@ -8,7 +8,7 @@ export const profile = {
   githubUser: "kevinperstner16-ui",
   linkedin: "https://www.linkedin.com/in/k%C3%A9vin-perstner-67aa863b9",
   /** Mets ici le chemin d'une photo dans public/ (ex. "photo.webp") pour l'afficher dans « À propos ». */
-  photo: "" as string,
+  photo: "photo.webp" as string,
 
   status: { fr: "Disponible · Stage avril → juillet 2027", en: "Available · Internship April → July 2027" } as T,
 

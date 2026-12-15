@@ -53,15 +53,23 @@ export function About({ reduce }: { reduce: boolean }) {
             style={{ y: glowY }}
             className="absolute -inset-6 -z-10 rounded-[32px] bg-[radial-gradient(circle_at_30%_20%,var(--accent-soft),transparent_60%)] blur-2xl"
           />
-          <TiltCard className="card overflow-hidden p-0" max={10}>
+          <TiltCard className="card group overflow-hidden p-0" max={10}>
             {profile.photo ? (
-              <img
-                src={`${import.meta.env.BASE_URL}${profile.photo}`}
-                alt={`${profile.firstName} ${profile.lastName}`}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/5] w-full object-cover"
-              />
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <img
+                  src={`${import.meta.env.BASE_URL}${profile.photo}`}
+                  alt={`${profile.firstName} ${profile.lastName}`}
+                  width={800}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                />
+                <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06080c]/90 to-transparent px-5 pb-4 pt-12 font-mono text-sm text-[#e6edf3]">
+                  <span className="text-[#ff4d6d]">$</span> {d.about.avatarCaption} → kevin.perstner
+                  <span className="caret" aria-hidden />
+                </p>
+              </div>
             ) : (
               <div className="relative grid aspect-[4/5] place-items-center overflow-hidden bg-[linear-gradient(160deg,var(--surface-solid),var(--bg))]">
                 <div
