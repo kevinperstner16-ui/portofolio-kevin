@@ -1,0 +1,447 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+/* =========================================================
+   Couleurs : les mêmes que le site d'origine.
+   Pour changer une couleur, c'est ici et nulle part ailleurs.
+   ========================================================= */
+:root,
+[data-theme="dark"] {
+  --bg: #06080c;
+  --bg-2: #0b0f16;
+  --surface: rgb(17 23 33 / 0.72);
+  --surface-solid: #111721;
+  --border: rgb(148 163 184 / 0.14);
+  --border-strong: rgb(148 163 184 / 0.28);
+  --text: #e6edf3;
+  --text-strong: #ffffff;
+  --muted: #8b98a9;
+  --accent: #ff4d6d;
+  --accent-2: #3ab8ff;
+  --accent-soft: rgb(255 77 109 / 0.12);
+  --accent-ink: #1f0309;
+  --danger: #ff5f57;
+  --warn: #febc2e;
+  --term-bg: #0a0e14;
+  /* Fond animé vert, comme sur l'ancienne version */
+  --net-line: 53 242 164;
+  --net-dot: 160 255 214;
+  --net-alpha: 1;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f5f7fa;
+  --bg-2: #ffffff;
+  --surface: rgb(255 255 255 / 0.8);
+  --surface-solid: #ffffff;
+  --border: rgb(15 23 42 / 0.1);
+  --border-strong: rgb(15 23 42 / 0.2);
+  --text: #0b0f16;
+  --text-strong: #000000;
+  --muted: #4b5868;
+  --accent: #d6284a;
+  --accent-2: #0a7fc2;
+  --accent-soft: rgb(214 40 74 / 0.1);
+  --accent-ink: #ffffff;
+  --danger: #d93025;
+  --warn: #b7791f;
+  /* Les terminaux restent sombres : c'est l'identité du site */
+  --term-bg: #0b0f16;
+  --net-line: 16 150 100;
+  --net-dot: 16 150 100;
+  --net-alpha: 0.55;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-strong: var(--text-strong);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --font-sans: "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Le curseur système est masqué seulement quand le curseur custom est actif */
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  strong {
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+}
+
+/* Passage animé sombre ↔ clair (View Transitions, si le navigateur sait le faire) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Composants réutilisés ---------- */
+@layer components {
+  .container-x {
+    width: min(1180px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Halo qui suit la souris : les variables --mx / --my sont posées en JS */
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 45%);
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font: 500 0.75rem var(--font-mono);
+    color: var(--muted);
+  }
+  .badge-live {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--accent-soft);
+  }
+
+  .live-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: ping 1.8s var(--ease-out-expo) infinite;
+  }
+
+  .tag {
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 500 0.72rem var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s,
+      box-shadow 0.25s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 10px 30px -12px var(--accent);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 14px 40px -10px var(--accent);
+  }
+  .btn-ghost {
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    background: var(--surface);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn-icon {
+    width: 48px;
+    padding: 0;
+  }
+
+  .terminal {
+    background: var(--term-bg);
+    border: 1px solid rgb(148 163 184 / 0.18);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.7);
+    color: #e6edf3;
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgb(148 163 184 / 0.12);
+    background: rgb(255 255 255 / 0.02);
+  }
+  .tb-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .terminal-title {
+    margin-left: 8px;
+    font: 0.78rem var(--font-mono);
+    color: #8b98a9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Couleurs des lignes de terminal (toujours sur fond sombre) */
+  .t-prompt {
+    color: #3ab8ff;
+  }
+  .t-cmd {
+    color: #fff;
+  }
+  .t-ok {
+    color: #ff4d6d;
+  }
+  .t-info {
+    color: #8b98a9;
+  }
+  .t-warn {
+    color: #febc2e;
+  }
+  .t-err {
+    color: #ff5f57;
+  }
+  .t-done {
+    color: #1f0309;
+    background: #ff4d6d;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .t-head {
+    color: #3ab8ff;
+    font-weight: 700;
+  }
+  .terminal a {
+    color: #ff4d6d;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 0.6ch;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  /* Nom en dégradé avec effet glitch ponctuel */
+  .glitch {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: 0;
+  }
+  .glitch.glitching::before {
+    opacity: 0.8;
+    animation: glitch-a 0.35s steps(2) both;
+    text-shadow: -3px 0 rgb(254 188 46 / 0.7);
+  }
+  .glitch.glitching::after {
+    opacity: 0.8;
+    animation: glitch-b 0.35s steps(2) both;
+    text-shadow: 3px 0 rgb(58 184 255 / 0.7);
+  }
+
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-8px);
+  }
+  40%,
+  60% {
+    transform: translateX(8px);
+  }
+}
+@keyframes glitch-a {
+  0% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(-4px, 0);
+  }
+  50% {
+    clip-path: inset(55% 0 20% 0);
+    transform: translate(3px, 0);
+  }
+  100% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(0);
+  }
+}
+@keyframes glitch-b {
+  0% {
+    clip-path: inset(70% 0 5% 0);
+    transform: translate(4px, 0);
+  }
+  50% {
+    clip-path: inset(15% 0 65% 0);
+    transform: translate(-3px, 0);
+  }
+  100% {
+    clip-path: inset(40% 0 30% 0);
+    transform: translate(0);
+  }
+}
+
+/* ---------- Mouvement réduit : on coupe tout ce qui boucle ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .caret {
+    animation: none;
+  }
+}
