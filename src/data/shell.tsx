@@ -54,6 +54,8 @@ export function buildCommands(tr: Tr): Record<string, () => Line[]> {
       ["", tr("  theme       mode sombre / clair", "  theme       dark / light mode")],
       ["", tr("  ls / cat    fouiller un peu...", "  ls / cat    have a look around...")],
       ["", "  matrix      ;)"],
+      ["", tr("  nmap        scanner Kévin", "  nmap        scan Kévin")],
+      ["", tr("  ctf         un défi caché sur ce site...", "  ctf         a challenge hidden on this site...")],
       ["", tr("  clear       effacer l'écran", "  clear       clear the screen")],
     ],
     whoami: () => whoami,
@@ -118,6 +120,18 @@ export function buildCommands(tr: Tr): Record<string, () => Line[]> {
       ["t-info", tr("(un indice : sudo ?)", "(hint: sudo?)")],
     ],
     date: () => [["", new Date().toLocaleString(tr("fr-FR", "en-GB"))]],
+    nmap: () => [
+      ["t-info", tr("Starting Nmap 7.95 ( https://nmap.org )", "Starting Nmap 7.95 ( https://nmap.org )")],
+      ["", tr("Rapport de scan pour kevin.perstner (127.0.0.1)", "Nmap scan report for kevin.perstner (127.0.0.1)")],
+      ["t-info", "PORT      STATE  SERVICE"],
+      ["t-ok", tr("22/tcp    open   curiosite", "22/tcp    open   curiosity")],
+      ["t-ok", tr("80/tcp    open   motivation", "80/tcp    open   motivation")],
+      ["t-ok", tr("443/tcp   open   cybersecurite (chiffrée, évidemment)", "443/tcp   open   cybersecurity (encrypted, obviously)")],
+      ["t-ok", tr("2027/tcp  open   stage  (avril → juillet)", "2027/tcp  open   internship  (April → July)")],
+      ["t-ok", tr("2028/tcp  open   alternance", "2028/tcp  open   work-study")],
+      ["t-err", tr("666/tcp   closed procrastination", "666/tcp   closed procrastination")],
+      ["t-info", tr("Nmap terminé : 1 humain motivé détecté.", "Nmap done: 1 motivated human found.")],
+    ],
     cd: () => [["t-info", tr("Pas besoin de bouger : tout est ici. Essaie « ls ».", 'No need to move: everything is here. Try "ls".')]],
   };
 }
@@ -132,4 +146,4 @@ export const aliases: Record<string, string> = {
 };
 
 /** Raccourcis cliquables sous le terminal. */
-export const hints = ["help", "whoami", "cis", "scan", "projets", "contact", "matrix", "sudo rm -rf /"];
+export const hints = ["help", "whoami", "cis", "scan", "nmap", "projets", "ctf", "matrix", "sudo rm -rf /"];

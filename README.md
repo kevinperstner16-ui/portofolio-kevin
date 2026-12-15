@@ -108,6 +108,8 @@ C'est tout : la carte, la fenêtre de détail et les animations se créent autom
 | Thème | Sombre / clair avec transition circulaire |
 | Langue | FR / EN, détection automatique, lien direct `?lang=en` |
 | Accessibilité | Navigation clavier, lien « aller au contenu », ARIA, `prefers-reduced-motion` respecté (animations coupées) |
+| Labo mot de passe | Testeur de robustesse (temps pour casser, règles CIS), calcul 100 % local |
+| Easter eggs | Mini-CTF en 4 étapes (indice : ouvrez la console), Konami code, commandes `nmap`, `ping`, `ctf` |
 | Performance | Lighthouse 98 mobile / 100 ordinateur, 3D jamais téléchargée sur mobile, animations limitées à transform / opacity |
 
 ## Contact

@@ -7,6 +7,7 @@ import { Reveal } from "../components/Reveal";
 import { Magnetic } from "../components/Magnetic";
 import { cn, EASE, wait } from "../lib/utils";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { PasswordLab } from "../components/PasswordLab";
 
 export function Impact({ reduce }: { reduce: boolean }) {
   const { d } = useLang();
@@ -15,6 +16,7 @@ export function Impact({ reduce }: { reduce: boolean }) {
       <SectionHeading id="impact-title" index={d.sections.impact.idx} title={d.sections.impact.title} />
       <NetMap reduce={reduce} />
       <Compare reduce={reduce} />
+      <PasswordLab />
     </section>
   );
 }

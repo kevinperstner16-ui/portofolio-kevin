@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { profile } from "../data/profile";
 import { useLang, useToast } from "../lib/prefs";
 import { Reveal } from "../components/Reveal";
@@ -28,6 +28,16 @@ export function Contact({ reduce }: { reduce: boolean }) {
   const [log, setLog] = useState<{ text: string; cls: string }[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const honey = useRef<HTMLInputElement>(null);
+
+  // Quand le CTF est résolu dans le terminal, le formulaire se pré-remplit avec le flag
+  useEffect(() => {
+    const onSolved = (e: Event) => {
+      const flag = (e as CustomEvent<string>).detail;
+      setV((o) => ({ ...o, sujet: "Autre", message: `${c.ctfMessage} ${flag}\n\n` }));
+    };
+    addEventListener("kp:ctf-solved", onSolved);
+    return () => removeEventListener("kp:ctf-solved", onSolved);
+  }, [c.ctfMessage]);
 
   const set = (k: keyof Values) => (e: { target: { value: string } }) => {
     setV((o) => ({ ...o, [k]: e.target.value }));

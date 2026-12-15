@@ -1,0 +1,8 @@
+# Bonjour, robot (ou humain curieux).
+# Tout le site peut être indexé... sauf une chose.
+
+User-agent: *
+Allow: /
+Disallow: /portofolio-kevin/vault.html
+
+Sitemap: https://kevinperstner16-ui.github.io/portofolio-kevin/sitemap.xml

@@ -11,6 +11,7 @@ import { Navbar } from "./components/Navbar";
 import { NetworkBackground } from "./components/NetworkBackground";
 import { Marquee } from "./components/Marquee";
 import { Toast } from "./components/Toast";
+import { HackerMode } from "./components/HackerMode";
 import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
 import { Projects } from "./sections/Projects";
@@ -70,6 +71,7 @@ export default function App() {
       </main>
       <Footer />
       <Toast />
+      <HackerMode reduce={reduce} />
     </MotionConfig>
   );
 }

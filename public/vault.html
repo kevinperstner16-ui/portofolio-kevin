@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>vault · accès restreint</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2306080c'/><text x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ff4d6d'>&gt;_</text></svg>" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #06080c; color: #e6edf3; font: 15px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .t { width: min(640px, 100%); background: #0a0e14; border: 1px solid #2a3340; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -30px #000; }
+      .bar { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #1c2430; color: #8b98a9; font-size: 13px; }
+      .d { width: 12px; height: 12px; border-radius: 50%; }
+      .b { padding: 20px 22px; }
+      .ok { color: #ff4d6d; } .info { color: #8b98a9; } .warn { color: #febc2e; } .err { color: #ff5f57; } .p { color: #3ab8ff; }
+      form { display: flex; gap: 8px; margin-top: 12px; }
+      input { flex: 1; min-width: 0; background: transparent; border: 1px solid #2a3340; border-radius: 8px; padding: 8px 10px; color: #fff; font: inherit; outline: none; }
+      input:focus { border-color: #ff4d6d; }
+      button { background: #ff4d6d; color: #1f0309; border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+      code { color: #ff4d6d; word-break: break-all; }
+      a { color: #3ab8ff; }
+      .hide { display: none; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Note dev : mot de passe de test pour la démo (penser à le retirer avant la prod)
+      Y2lzLWhhcmRlbmluZw==
+    -->
+    <div class="t">
+      <div class="bar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span style="margin-left:8px">root@kp-vault : ~</span></div>
+      <div class="b">
+        <div class="p">KP-VAULT 1.0 · zone restreinte</div>
+        <div class="info">Tu n'es pas censé être ici... mais puisque tu y es :</div>
+        <div class="warn">[!] Authentification requise.</div>
+        <form id="f" autocomplete="off">
+          <label for="pw" class="p">password:</label>
+          <input id="pw" type="password" spellcheck="false" aria-label="Mot de passe" />
+          <button>login</button>
+        </form>
+        <div id="out" aria-live="polite"></div>
+        <div id="win" class="hide">
+          <div class="ok">[+] Accès autorisé. Bien joué.</div>
+          <div class="info">Le coffre contient une seule ligne :</div>
+          <p><code id="hex"></code></p>
+          <div class="info">Retourne sur le <a href="./#shell">terminal du portfolio</a> : il sait faire <span class="ok">decrypt</span>.</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const HASH = "2ea5fba9610c5c8e505f45d7de91a5188a9884af931601bd1bcde51a701e7cc7";
+      const VAULT = "NGI1MDdiNjgzNDcyNjQzMzZlMzM2NDVmNjI3OTVmNjQzMzczMzE2NzZlN2Q=";
+      const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      let tries = 0;
+      document.getElementById("f").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const v = document.getElementById("pw").value;
+        const out = document.getElementById("out");
+        if ((await sha(v)) === HASH) {
+          out.innerHTML = "";
+          document.getElementById("f").classList.add("hide");
+          document.getElementById("hex").textContent = atob(VAULT);
+          document.getElementById("win").classList.remove("hide");
+        } else {
+          tries++;
+          out.innerHTML = '<div class="err">[x] Mot de passe incorrect (' + tries + ")</div>" +
+            (tries >= 3 ? '<div class="info">Indice : les développeurs laissent parfois des notes dans le code source de la page...</div>' : "");
+        }
+      });
+    </script>
+  </body>
+</html>

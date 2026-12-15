@@ -7,6 +7,7 @@ import { scrollToTarget } from "../hooks/useLenis";
 import { SectionHeading } from "../components/SectionHeading";
 import { Reveal } from "../components/Reveal";
 import { wait } from "../lib/utils";
+import { FLAG_SHA256, ctfSolved, hexToText, markSolved, sha256 } from "../lib/ctf";
 
 type Out = { id: number; cls: string; content: React.ReactNode };
 
@@ -164,6 +165,72 @@ export function Shell({ reduce }: { reduce: boolean }) {
       }, 300);
       return printLines([["t-ok", tr("Ouverture du formulaire de contact...", "Opening the contact form...")]]);
     }
+    if (cmd === "ping") {
+      const host = args[0] || tr("recruteur", "recruiter");
+      print("t-info", `PING ${host}: 56 data bytes`);
+      for (let i = 0; i < 3; i++) {
+        if (!reduce) await wait(450);
+        print("", `64 bytes from ${host}: icmp_seq=${i} ttl=64 time=${(Math.random() * 20 + 8).toFixed(1)} ms`);
+      }
+      return printLines([
+        [
+          "t-ok",
+          tr(
+            `--- ${host} : joignable. Il ne reste qu'à m'écrire (commande « message »).`,
+            `--- ${host}: reachable. All that is left is to write to me ("message").`,
+          ),
+        ],
+      ]);
+    }
+    if (cmd === "ctf") {
+      if (ctfSolved()) return printLines([["t-ok", tr("✓ CTF déjà résolu sur ce navigateur. Respect.", "✓ CTF already solved in this browser. Respect.")]]);
+      return printLines([
+        ["t-head", tr("Défi : un flag KP{...} est caché sur ce site", "Challenge: a KP{...} flag is hidden on this site")],
+        ["", tr("  4 étapes. Aucun outil spécial, juste ton navigateur.", "  4 steps. No special tools, just your browser.")],
+        ["t-info", tr("  Indice 1 : les développeurs ouvrent toujours la console (F12).", "  Hint 1: developers always open the console (F12).")],
+        ["t-info", tr("  Une fois le flag trouvé : submit KP{...}", "  Once you have the flag: submit KP{...}")],
+      ]);
+    }
+    if (cmd === "decrypt") {
+      const text = hexToText(args.join(""));
+      if (!text)
+        return printLines([
+          ["t-err", tr("decrypt : donne-moi une chaîne hexadécimale (ex. decrypt 48656c6c6f)", "decrypt: give me a hex string (e.g. decrypt 48656c6c6f)")],
+        ]);
+      print("t-info", tr("Déchiffrement...", "Decrypting..."));
+      if (!reduce) await wait(500);
+      return printLines([
+        ["t-ok", `> ${text}`],
+        ...(/^KP\{.*\}$/.test(text)
+          ? ([["t-info", tr("Ça ressemble à un flag. Essaie : submit " + text, "Looks like a flag. Try: submit " + text)]] as Line[])
+          : []),
+      ]);
+    }
+    if (cmd === "submit") {
+      const guess = line.slice(name.length).trim();
+      if (!guess) return printLines([["t-err", tr("submit : il manque le flag (submit KP{...})", "submit: the flag is missing (submit KP{...})")]]);
+      if ((await sha256(guess)) !== FLAG_SHA256) return printLines([["t-err", tr("✗ Flag incorrect. Continue de chercher.", "✗ Wrong flag. Keep looking.")]]);
+      markSolved();
+      matrix(3500);
+      window.dispatchEvent(new CustomEvent("kp:ctf-solved", { detail: guess }));
+      return printLines([
+        ["t-done", tr(" FLAG VALIDÉ ", " FLAG ACCEPTED ")],
+        [
+          "t-ok",
+          tr(
+            "Bravo ! Console, robots.txt, code source, hexadécimal : tu as l'œil d'un pentesteur.",
+            "Well done! Console, robots.txt, source code, hex: you have a pentester's eye.",
+          ),
+        ],
+        [
+          "t-info",
+          tr(
+            "Le formulaire de contact est pré-rempli avec ton flag. Écris-moi, on en parle ↓",
+            "The contact form is pre-filled with your flag. Write to me, let's talk ↓",
+          ),
+        ],
+      ]);
+    }
     if (cmd === "exit") {
       setTimeout(() => scrollToTarget("#contact"), 600);
       return printLines([["t-warn", tr("Pas si vite... il reste la section contact ↓", "Not so fast... there is still the contact section ↓")]]);
@@ -192,6 +259,10 @@ export function Shell({ reduce }: { reduce: boolean }) {
     ...Object.keys(aliases),
     "message",
     "scan",
+    "ping",
+    "ctf",
+    "decrypt",
+    "submit",
     "matrix",
     "clear",
     "cat",
